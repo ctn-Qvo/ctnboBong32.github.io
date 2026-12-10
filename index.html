@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -8,7 +7,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.png">
   <title>依依&个人网站 - Mengyiyi</title>
@@ -71,38 +70,58 @@
       color: #ff7a8a;
     }
 
-    /* 音乐播放器 */
-    .music-player {
+    /* =========================================================
+     * 音乐播放器 —— 自适应 + 可折叠
+     * ========================================================= */
+    .music-player,
+    .music-fab {
       position: fixed;
-      left: 20px;
-      bottom: 20px;
       z-index: 9999;
+      left: max(16px, env(safe-area-inset-left));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      box-sizing: border-box;
+    }
+
+    .music-player {
       display: flex;
       align-items: center;
-      gap: 12px;
-      width: 280px;
-      max-width: calc(100vw - 40px);
-      padding: 12px 14px;
+      gap: 10px;
+      width: min(300px, calc(100vw - 32px));
+      padding: 10px 12px;
       color: #fff;
-      background: rgba(25,27,43,.9);
+      background: rgba(25,27,43,.92);
       border: 1px solid rgba(255,255,255,.12);
       border-radius: 14px;
       box-shadow: 0 5px 25px rgba(0,0,0,.25);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-sizing: border-box;
+      transform-origin: bottom left;
+      transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+    }
+
+    /* 折叠状态：移出视觉范围，且不拦截任何点击 */
+    .music-player.collapsed {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(.86) translateY(8px);
+      pointer-events: none;
     }
 
     .music-player button {
       flex-shrink: 0;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       padding: 0;
-      color: white;
+      color: #fff;
       background: rgba(255,255,255,.12);
       border: none;
       border-radius: 50%;
       cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: background .2s, transform .2s;
     }
 
@@ -116,6 +135,20 @@
       cursor: not-allowed;
     }
 
+    .music-player .music-collapse {
+      width: 24px;
+      height: 24px;
+      font-size: 15px;
+      background: transparent;
+      color: rgba(255,255,255,.55);
+    }
+
+    .music-player .music-collapse:hover {
+      background: rgba(255,255,255,.16);
+      color: #fff;
+      transform: none;
+    }
+
     .music-info {
       min-width: 0;
       flex: 1;
@@ -126,6 +159,9 @@
       font-size: 11px;
       color: #a9b5d5;
       margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     #music-title {
@@ -135,11 +171,97 @@
       text-overflow: ellipsis;
     }
 
-    @media(max-width:480px) {
+    /* 折叠后左下角的悬浮球 */
+    .music-fab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      color: #fff;
+      background: rgba(25,27,43,.92);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      box-shadow: 0 5px 20px rgba(0,0,0,.3);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      cursor: pointer;
+      font-size: 19px;
+      line-height: 1;
+      transition: opacity .22s ease, transform .22s ease, visibility .22s ease, background .2s;
+    }
+
+    .music-fab:hover {
+      background: rgba(45,48,75,.95);
+      transform: scale(1.06);
+    }
+
+    .music-fab.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(.8);
+      pointer-events: none;
+    }
+
+    /* 悬浮球正在播放时的脉冲提示 */
+    .music-fab.playing::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.45);
+      animation: music-pulse 1.8s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes music-pulse {
+      0%   { transform: scale(.9); opacity: .8; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    /* 窄屏：整体更紧凑，避免占满屏幕宽度 */
+    @media (max-width: 480px) {
+      .music-player,
+      .music-fab {
+        left: max(12px, env(safe-area-inset-left));
+        bottom: max(12px, env(safe-area-inset-bottom));
+      }
+
       .music-player {
-        left: 10px;
-        bottom: 10px;
-        width: 260px;
+        gap: 8px;
+        padding: 8px 10px;
+        width: min(300px, calc(100vw - 24px));
+      }
+
+      .music-player button {
+        width: 30px;
+        height: 30px;
+      }
+
+      .music-player .music-collapse {
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+      }
+
+      #music-status { font-size: 10px; }
+      #music-title  { font-size: 11px; }
+
+      .music-fab {
+        width: 42px;
+        height: 42px;
+        font-size: 17px;
+      }
+    }
+
+    /* 尊重系统「减少动态效果」偏好 */
+    @media (prefers-reduced-motion: reduce) {
+      .music-player,
+      .music-fab,
+      .music-fab::after {
+        transition: none !important;
+        animation: none !important;
       }
     }
   </style>
@@ -530,22 +652,33 @@
   </div>
 
   <!-- 音乐播放器 -->
-  <div id="music-player" class="music-player">
+  <div id="music-player" class="music-player" role="region" aria-label="音乐播放器">
 
-    <button id="music-toggle" type="button" title="播放 / 暂停">
+    <button id="music-toggle" type="button" title="播放 / 暂停" aria-label="播放音乐">
       <span id="music-toggle-icon">▶</span>
     </button>
 
     <div class="music-info">
-      <div id="music-status">音乐播放器初始化中</div>
+      <div id="music-status" role="status" aria-live="polite">音乐播放器初始化中</div>
       <div id="music-title">等待歌单加载...</div>
     </div>
 
-    <button id="music-next" type="button" title="下一首">
+    <button id="music-next" type="button" title="下一首" aria-label="下一首">
       ⏭
     </button>
 
+    <button id="music-collapse" type="button" class="music-collapse"
+            title="收起播放器" aria-label="收起播放器">
+      —
+    </button>
+
   </div>
+
+  <!-- 折叠后的悬浮球 -->
+  <button id="music-fab" type="button" class="music-fab hidden"
+          title="展开音乐播放器" aria-label="展开音乐播放器">
+    <span aria-hidden="true">♫</span>
+  </button>
 
   <audio id="bgm" preload="none"></audio>
 
@@ -1034,12 +1167,18 @@
     var MAX_FAILURES = 30;
     var VOLUME = 0.35;
 
+    var COLLAPSE_KEY = 'mengyiyi_music_player_collapsed_v1';
+
     var audio = document.getElementById('bgm');
     var toggle = document.getElementById('music-toggle');
     var toggleIcon = document.getElementById('music-toggle-icon');
     var nextButton = document.getElementById('music-next');
     var statusEl = document.getElementById('music-status');
     var titleEl = document.getElementById('music-title');
+
+    var playerEl = document.getElementById('music-player');
+    var collapseBtn = document.getElementById('music-collapse');
+    var fab = document.getElementById('music-fab');
 
     if (!audio) return;
 
@@ -1057,6 +1196,7 @@
     var resolving = false;
     var fallbackUsed = false;
     var waitingForGesture = false;
+    var wasPlayingOnHide = false;
 
     var watchdog = null;
     var playlistController = null;
@@ -1064,6 +1204,83 @@
     audio.volume = VOLUME;
     audio.preload = 'none';
 
+    /* =======================================================
+     * 折叠 / 展开
+     * ======================================================= */
+    function applyCollapsed(collapsed) {
+      if (playerEl) {
+        playerEl.classList.toggle('collapsed', collapsed);
+      }
+
+      if (fab) {
+        fab.classList.toggle('hidden', !collapsed);
+      }
+
+      if (collapseBtn) {
+        collapseBtn.title = collapsed ? '展开播放器' : '收起播放器';
+        collapseBtn.setAttribute(
+          'aria-label',
+          collapsed ? '展开播放器' : '收起播放器'
+        );
+      }
+    }
+
+    function saveCollapsed(collapsed) {
+      try {
+        localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0');
+      } catch (e) { /* 隐私模式忽略 */ }
+    }
+
+    function setCollapsed(collapsed, remember) {
+      applyCollapsed(collapsed);
+
+      if (remember) saveCollapsed(collapsed);
+    }
+
+    function initCollapseState() {
+      var saved = null;
+
+      try {
+        saved = localStorage.getItem(COLLAPSE_KEY);
+      } catch (e) { /* 忽略 */ }
+
+      if (saved === '1') {
+        applyCollapsed(true);
+        return;
+      }
+
+      if (saved === '0') {
+        applyCollapsed(false);
+        return;
+      }
+
+      /* 首次访问：窄屏默认收起，宽屏默认展开 */
+      var small = false;
+
+      try {
+        small = window.matchMedia('(max-width: 480px)').matches;
+      } catch (e) { /* 忽略 */ }
+
+      applyCollapsed(small);
+    }
+
+    initCollapseState();
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', function () {
+        setCollapsed(true, true);
+      });
+    }
+
+    if (fab) {
+      fab.addEventListener('click', function () {
+        setCollapsed(false, true);
+      });
+    }
+
+    /* =======================================================
+     * 基础 UI
+     * ======================================================= */
     function setStatus(status, title) {
       if (statusEl) {
         statusEl.textContent = status;
@@ -1084,6 +1301,10 @@
           'aria-label',
           audio.paused ? '播放音乐' : '暂停音乐'
         );
+      }
+
+      if (fab) {
+        fab.classList.toggle('playing', !audio.paused);
       }
     }
 
@@ -1657,22 +1878,62 @@
       );
     });
 
-    /* 页面切换不主动暂停音乐 */
+    /* 页面切回前台时刷新按钮状态 */
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) {
         updateButton();
       }
     });
 
-    /* 页面卸载 */
-    window.addEventListener('pagehide', function () {
-      destroyed = true;
-
+    /* =======================================================
+     * 生命周期：兼容 bfcache
+     *  - 进入 bfcache 只暂停，返回后可以继续控制
+     *  - 真正卸载时才彻底销毁
+     * ======================================================= */
+    window.addEventListener('pagehide', function (e) {
       clearWatchdog();
+
+      if (e.persisted) {
+        wasPlayingOnHide = !audio.paused;
+
+        try {
+          audio.pause();
+        } catch (err) { /* 忽略 */ }
+
+        return;
+      }
+
+      destroyed = true;
 
       if (playlistController) {
         playlistController.abort();
       }
+    });
+
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+
+      destroyed = false;
+
+      updateButton();
+
+      if (currentSong) {
+        setStatus(
+          audio.paused ? '已暂停' : '正在播放 · ' + currentSource,
+          songName(currentSong) + ' - ' +
+          songArtist(currentSong)
+        );
+      } else {
+        setStatus('等待播放', '点击播放按钮开始');
+      }
+
+      if (wasPlayingOnHide && currentSong) {
+        wasPlayingOnHide = false;
+
+        playAudio(currentToken);
+      }
+
+      wasPlayingOnHide = false;
     });
 
     updateButton();
