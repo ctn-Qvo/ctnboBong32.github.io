@@ -27,6 +27,14 @@
   </script>
 
   <style>
+    /* 安全区变量（供 JS 读取） */
+    :root {
+      --sa-top: env(safe-area-inset-top, 0px);
+      --sa-right: env(safe-area-inset-right, 0px);
+      --sa-bottom: env(safe-area-inset-bottom, 0px);
+      --sa-left: env(safe-area-inset-left, 0px);
+    }
+
     .gate .item img[data-uid] {
       opacity: 0;
       transition: opacity .3s ease;
@@ -71,195 +79,323 @@
     }
 
     /* =========================================================
-     * 音乐播放器 —— 自适应 + 可折叠
+     * 音乐播放器 —— 可拖动 / 边缘吸附 / 可折叠
      * ========================================================= */
-    .music-player,
-    .music-fab {
+
+    /* 定位容器：位置完全由 JS 的 left/top 控制 */
+    .music-dock {
       position: fixed;
+      left: 0;
+      top: 0;
       z-index: 9999;
-      left: max(16px, env(safe-area-inset-left));
-      bottom: max(16px, env(safe-area-inset-bottom));
-      box-sizing: border-box;
+      opacity: 0;
+      transition:
+        opacity .3s ease,
+        left .32s cubic-bezier(.22, .9, .3, 1.15),
+        top .32s cubic-bezier(.22, .9, .3, 1.15);
+      will-change: left, top;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
     }
 
+    .music-dock.ready { opacity: 1; }
+
+    .music-dock.dragging { transition: none; cursor: grabbing; }
+
+    .music-dock.no-anim { transition: none !important; }
+
+    /* ---------- 展开态：面板 ---------- */
     .music-player {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      width: min(300px, calc(100vw - 32px));
-      padding: 10px 12px;
-      color: #fff;
-      background: rgba(25,27,43,.92);
+      flex-direction: column;
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      padding: 10px 12px 6px;
+      box-sizing: border-box;
+      color: #eef1ff;
+      background: linear-gradient(160deg, rgba(48,52,80,.94), rgba(22,24,38,.96));
       border: 1px solid rgba(255,255,255,.12);
-      border-radius: 14px;
-      box-shadow: 0 5px 25px rgba(0,0,0,.25);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transform-origin: bottom left;
-      transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+      border-radius: 16px;
+      box-shadow:
+        0 12px 32px rgba(0,0,0,.42),
+        0 2px 8px rgba(0,0,0,.28),
+        inset 0 1px 0 rgba(255,255,255,.08);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      cursor: grab;
+      transform-origin: center;
     }
 
-    /* 折叠状态：移出视觉范围，且不拦截任何点击 */
-    .music-player.collapsed {
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(.86) translateY(8px);
-      pointer-events: none;
+    .music-player[hidden] { display: none; }
+
+    .music-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .music-player button {
+    /* 封面 / 唱片 */
+    .music-cover {
       flex-shrink: 0;
-      width: 34px;
-      height: 34px;
-      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: #fff;
-      background: rgba(255,255,255,.12);
-      border: none;
+      background: linear-gradient(135deg, #6f7dff, #b96bff 55%, #ff8fb1);
       border-radius: 50%;
-      cursor: pointer;
-      font-size: 13px;
-      line-height: 1;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.2),
+        0 3px 10px rgba(0,0,0,.35);
+      animation: cover-spin 9s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .music-cover svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .music-dock.is-playing .music-cover { animation-play-state: running; }
+
+    @keyframes cover-spin { to { transform: rotate(360deg); } }
+
+    /* 信息区 */
+    .music-info {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .music-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-status {
+      margin-top: 1px;
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: rgba(198,207,240,.66);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 控制按钮 */
+    .music-btn {
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background .2s, transform .2s;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      color: #dfe4ff;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background .18s, transform .18s, box-shadow .18s, color .18s;
     }
 
-    .music-player button:hover {
-      background: rgba(255,255,255,.25);
-      transform: scale(1.08);
+    .music-btn svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .music-btn:hover {
+      background: rgba(255,255,255,.18);
+      transform: translateY(-1px);
     }
 
-    .music-player button:disabled {
-      opacity: .4;
-      cursor: not-allowed;
+    .music-btn:active { transform: scale(.94); }
+
+    .music-btn:focus-visible {
+      outline: 2px solid rgba(150,165,255,.9);
+      outline-offset: 2px;
     }
 
-    .music-player .music-collapse {
+    /* 主播放按钮 */
+    .music-btn-primary {
+      width: 36px;
+      height: 36px;
+      color: #fff;
+      background: linear-gradient(135deg, #6f7dff, #a26bff);
+      border: none;
+      box-shadow: 0 4px 14px rgba(111,125,255,.45);
+    }
+
+    .music-btn-primary svg { width: 17px; height: 17px; }
+
+    .music-btn-primary:hover {
+      background: linear-gradient(135deg, #818cff, #b27cff);
+      box-shadow: 0 6px 20px rgba(111,125,255,.6);
+    }
+
+    /* 播放 / 暂停图标切换 */
+    .music-btn-primary .icon-pause { display: none; }
+    .music-dock.is-playing .music-btn-primary .icon-play { display: none; }
+    .music-dock.is-playing .music-btn-primary .icon-pause { display: block; }
+
+    /* 收起按钮 */
+    .music-btn-collapse {
       width: 24px;
       height: 24px;
-      font-size: 15px;
+      color: rgba(223,228,255,.55);
       background: transparent;
-      color: rgba(255,255,255,.55);
+      border-color: transparent;
     }
 
-    .music-player .music-collapse:hover {
-      background: rgba(255,255,255,.16);
+    .music-btn-collapse svg { width: 13px; height: 13px; }
+
+    .music-btn-collapse:hover {
       color: #fff;
+      background: rgba(255,255,255,.14);
       transform: none;
     }
 
-    .music-info {
-      min-width: 0;
-      flex: 1;
-      overflow: hidden;
+    /* 进度条 */
+    .music-progress {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 14px;
+      margin: 6px -2px -1px;
+      padding: 0 2px;
+      box-sizing: border-box;
+      cursor: pointer;
+      touch-action: none;
+      outline: none;
     }
 
-    #music-status {
-      font-size: 11px;
-      color: #a9b5d5;
-      margin-bottom: 3px;
-      white-space: nowrap;
+    .music-progress-track {
+      position: relative;
+      width: 100%;
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(255,255,255,.15);
       overflow: hidden;
-      text-overflow: ellipsis;
+      transition: height .15s ease;
     }
 
-    #music-title {
-      font-size: 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .music-progress-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #6f7dff, #c07bff);
+      transition: width .12s linear;
     }
 
-    /* 折叠后左下角的悬浮球 */
+    .music-progress:hover .music-progress-track,
+    .music-progress.seeking .music-progress-track,
+    .music-progress:focus-visible .music-progress-track {
+      height: 6px;
+    }
+
+    .music-progress.seeking .music-progress-bar { transition: none; }
+
+    .music-progress:focus-visible {
+      outline: 2px solid rgba(150,165,255,.8);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* ---------- 折叠态：悬浮球 ---------- */
     .music-fab {
-      display: inline-flex;
+      position: relative;
+      display: flex;
       align-items: center;
       justify-content: center;
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       padding: 0;
       color: #fff;
-      background: rgba(25,27,43,.92);
+      background: linear-gradient(150deg, rgba(60,66,102,.96), rgba(26,28,44,.97));
       border: 1px solid rgba(255,255,255,.16);
       border-radius: 50%;
-      box-shadow: 0 5px 20px rgba(0,0,0,.3);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      cursor: pointer;
-      font-size: 19px;
-      line-height: 1;
-      transition: opacity .22s ease, transform .22s ease, visibility .22s ease, background .2s;
+      box-shadow:
+        0 8px 24px rgba(0,0,0,.4),
+        inset 0 1px 0 rgba(255,255,255,.12);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      cursor: grab;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .music-fab[hidden] { display: none; }
+
+    .music-fab svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      opacity: .92;
     }
 
     .music-fab:hover {
-      background: rgba(45,48,75,.95);
-      transform: scale(1.06);
+      transform: scale(1.07);
+      box-shadow: 0 10px 28px rgba(0,0,0,.5);
     }
 
-    .music-fab.hidden {
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(.8);
-      pointer-events: none;
+    .music-fab:active { transform: scale(.96); }
+
+    .music-fab:focus-visible {
+      outline: 2px solid rgba(150,165,255,.9);
+      outline-offset: 3px;
     }
 
-    /* 悬浮球正在播放时的脉冲提示 */
-    .music-fab.playing::after {
+    /* 播放中的脉冲光环 */
+    .music-fab::after {
       content: '';
       position: absolute;
-      inset: -4px;
+      inset: -3px;
       border-radius: 50%;
-      border: 2px solid rgba(255,255,255,.45);
-      animation: music-pulse 1.8s ease-out infinite;
+      border: 2px solid rgba(140,150,255,.55);
+      opacity: 0;
       pointer-events: none;
     }
 
-    @keyframes music-pulse {
-      0%   { transform: scale(.9); opacity: .8; }
-      100% { transform: scale(1.35); opacity: 0; }
+    .music-dock.is-playing .music-fab::after {
+      animation: fab-pulse 1.9s ease-out infinite;
     }
 
-    /* 窄屏：整体更紧凑，避免占满屏幕宽度 */
-    @media (max-width: 480px) {
-      .music-player,
-      .music-fab {
-        left: max(12px, env(safe-area-inset-left));
-        bottom: max(12px, env(safe-area-inset-bottom));
-      }
+    @keyframes fab-pulse {
+      0%   { transform: scale(.9);  opacity: .85; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
 
+    /* ---------- 窄屏 ---------- */
+    @media (max-width: 520px) {
       .music-player {
-        gap: 8px;
-        padding: 8px 10px;
-        width: min(300px, calc(100vw - 24px));
+        width: calc(100vw - 24px);
+        padding: 9px 10px 5px;
       }
 
-      .music-player button {
-        width: 30px;
-        height: 30px;
-      }
+      .music-row { gap: 7px; }
 
-      .music-player .music-collapse {
-        width: 22px;
-        height: 22px;
-        font-size: 14px;
-      }
+      .music-btn { width: 28px; height: 28px; }
+      .music-btn-primary { width: 34px; height: 34px; }
+      .music-btn-collapse { width: 22px; height: 22px; }
 
-      #music-status { font-size: 10px; }
-      #music-title  { font-size: 11px; }
+      .music-cover { width: 30px; height: 30px; }
+      .music-title { font-size: 12px; }
+      .music-status { font-size: 10px; }
 
-      .music-fab {
-        width: 42px;
-        height: 42px;
-        font-size: 17px;
-      }
+      .music-fab { width: 46px; height: 46px; }
     }
 
-    /* 尊重系统「减少动态效果」偏好 */
+    /* ---------- 尊重系统「减少动态效果」 ---------- */
     @media (prefers-reduced-motion: reduce) {
+      .music-dock,
       .music-player,
       .music-fab,
-      .music-fab::after {
+      .music-fab::after,
+      .music-cover {
         transition: none !important;
         animation: none !important;
       }
@@ -651,34 +787,66 @@
 
   </div>
 
-  <!-- 音乐播放器 -->
-  <div id="music-player" class="music-player" role="region" aria-label="音乐播放器">
+  <!-- ================= 音乐播放器（可拖动） ================= -->
+  <div id="music-dock" class="music-dock">
 
-    <button id="music-toggle" type="button" title="播放 / 暂停" aria-label="播放音乐">
-      <span id="music-toggle-icon">▶</span>
-    </button>
+    <!-- 展开态 -->
+    <div id="music-player" class="music-player" role="region" aria-label="音乐播放器">
 
-    <div class="music-info">
-      <div id="music-status" role="status" aria-live="polite">音乐播放器初始化中</div>
-      <div id="music-title">等待歌单加载...</div>
+      <div class="music-row">
+
+        <div class="music-cover" id="music-cover" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M19 4v10.4a3.6 3.6 0 1 1-2.2-3.32V7.9l-6.6 1.4v7.1a3.6 3.6 0 1 1-2.2-3.32V6.2L19 4z"/></svg>
+        </div>
+
+        <div class="music-info">
+          <div class="music-title" id="music-title">等待歌单加载...</div>
+          <div class="music-status" id="music-status" role="status" aria-live="polite">音乐播放器初始化中</div>
+        </div>
+
+        <button id="music-toggle" class="music-btn music-btn-primary" type="button"
+                title="播放 / 暂停" aria-label="播放音乐">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.2v13.6L19 12z"/>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 5h3.4v14H7zm6.6 0H17v14h-3.4z"/>
+          </svg>
+        </button>
+
+        <button id="music-next" class="music-btn" type="button" title="下一首" aria-label="下一首">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 5.2v13.6L15.6 12zM16.8 5H19v14h-2.2z"/>
+          </svg>
+        </button>
+
+        <button id="music-collapse" class="music-btn music-btn-collapse" type="button"
+                title="收起播放器" aria-label="收起播放器">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.6 5.6 8.2 12l6.4 6.4-1.7 1.7L5.2 12l7.7-8.1z"/>
+          </svg>
+        </button>
+
+      </div>
+
+      <div class="music-progress" id="music-progress" role="slider" tabindex="0"
+           aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="music-progress-track">
+          <div class="music-progress-bar" id="music-progress-bar"></div>
+        </div>
+      </div>
+
     </div>
 
-    <button id="music-next" type="button" title="下一首" aria-label="下一首">
-      ⏭
-    </button>
-
-    <button id="music-collapse" type="button" class="music-collapse"
-            title="收起播放器" aria-label="收起播放器">
-      —
+    <!-- 折叠态 -->
+    <button id="music-fab" class="music-fab" type="button"
+            title="展开音乐播放器" aria-label="展开音乐播放器" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 4v10.4a3.6 3.6 0 1 1-2.2-3.32V7.9l-6.6 1.4v7.1a3.6 3.6 0 1 1-2.2-3.32V6.2L19 4z"/>
+      </svg>
     </button>
 
   </div>
-
-  <!-- 折叠后的悬浮球 -->
-  <button id="music-fab" type="button" class="music-fab hidden"
-          title="展开音乐播放器" aria-label="展开音乐播放器">
-    <span aria-hidden="true">♫</span>
-  </button>
 
   <audio id="bgm" preload="none"></audio>
 
@@ -1150,7 +1318,355 @@
 
 
   /* =========================================================
-   * 3. 背景音乐播放器 V3
+   * 3. 播放器外壳：拖动 / 吸附 / 折叠 / 位置记忆
+   * ========================================================= */
+  (function () {
+    'use strict';
+
+    var dock = document.getElementById('music-dock');
+    var panel = document.getElementById('music-player');
+    var fab = document.getElementById('music-fab');
+    var collapseBtn = document.getElementById('music-collapse');
+
+    if (!dock || !panel || !fab) return;
+
+    var STORE_KEY = 'mengyiyi_music_dock_v2';
+    var MARGIN = 12;
+    var DRAG_THRESHOLD = 5;
+
+    var state = {
+      side: 'left',      // 'left' | 'right'
+      centerY: 0,        // 垂直中心位置
+      collapsed: false
+    };
+
+    var dragInfo = null;
+    var suppressClick = false;
+
+    /* ---------- 工具 ---------- */
+    function cssPx(name) {
+      var v = getComputedStyle(document.documentElement)
+        .getPropertyValue(name);
+      return parseFloat(v) || 0;
+    }
+
+    function insets() {
+      return {
+        top: cssPx('--sa-top'),
+        right: cssPx('--sa-right'),
+        bottom: cssPx('--sa-bottom'),
+        left: cssPx('--sa-left')
+      };
+    }
+
+    function clamp(v, min, max) {
+      return v < min ? min : v > max ? max : v;
+    }
+
+    function currentEl() {
+      return state.collapsed ? fab : panel;
+    }
+
+    function cancelAnimations(el) {
+      if (el && typeof el.getAnimations === 'function') {
+        el.getAnimations().forEach(function (a) {
+          try { a.cancel(); } catch (e) { /* ignore */ }
+        });
+      }
+    }
+
+    /* ---------- 定位 ---------- */
+    function computePosition() {
+      var el = currentEl();
+      var w = el.offsetWidth;
+      var h = el.offsetHeight;
+
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      var ins = insets();
+
+      var minLeft = MARGIN + ins.left;
+      var maxLeft = Math.max(minLeft, vw - MARGIN - ins.right - w);
+      var minTop = MARGIN + ins.top;
+      var maxTop = Math.max(minTop, vh - MARGIN - ins.bottom - h);
+
+      var left = state.side === 'left' ? minLeft : maxLeft;
+      var top = clamp(state.centerY - h / 2, minTop, maxTop);
+
+      return { left: left, top: top };
+    }
+
+    function applyPosition(animate) {
+      var pos = computePosition();
+
+      if (!animate) dock.classList.add('no-anim');
+
+      dock.style.left = pos.left + 'px';
+      dock.style.top = pos.top + 'px';
+
+      /* 同步垂直中心，避免多次 clamp 后漂移 */
+      state.centerY = pos.top + currentEl().offsetHeight / 2;
+
+      if (!animate) {
+        /* 强制样式结算后再恢复过渡 */
+        void dock.offsetWidth;
+        dock.classList.remove('no-anim');
+      }
+    }
+
+    /* ---------- 记忆 ---------- */
+    function save() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          side: state.side,
+          centerY: state.centerY,
+          collapsed: state.collapsed
+        }));
+      } catch (e) { /* 隐私模式忽略 */ }
+    }
+
+    function restore() {
+      var raw = null;
+
+      try { raw = localStorage.getItem(STORE_KEY); } catch (e) { /* ignore */ }
+
+      var saved = null;
+
+      if (raw) {
+        try { saved = JSON.parse(raw); } catch (e) { saved = null; }
+      }
+
+      if (saved && typeof saved === 'object') {
+        if (saved.side === 'left' || saved.side === 'right') {
+          state.side = saved.side;
+        }
+        if (typeof saved.centerY === 'number' && isFinite(saved.centerY)) {
+          state.centerY = saved.centerY;
+        }
+        if (typeof saved.collapsed === 'boolean') {
+          state.collapsed = saved.collapsed;
+        }
+        return;
+      }
+
+      /* 首次访问：窄屏默认收起，默认贴在左下 */
+      var small = false;
+
+      try {
+        small = window.matchMedia('(max-width: 520px)').matches;
+      } catch (e) { /* ignore */ }
+
+      state.collapsed = small;
+      state.side = 'left';
+      state.centerY = window.innerHeight - 96;
+    }
+
+    /* ---------- 折叠 / 展开 ---------- */
+    function applyCollapsedUI() {
+      panel.hidden = state.collapsed;
+      fab.hidden = !state.collapsed;
+
+      if (collapseBtn) {
+        var label = state.collapsed ? '展开播放器' : '收起播放器';
+        collapseBtn.setAttribute('aria-label', label);
+        collapseBtn.title = label;
+      }
+
+      fab.title = '展开音乐播放器';
+    }
+
+    function popIn(el) {
+      if (!el || typeof el.animate !== 'function') return;
+
+      try {
+        el.animate(
+          [
+            { opacity: 0, transform: 'scale(.86)' },
+            { opacity: 1, transform: 'scale(1)' }
+          ],
+          { duration: 220, easing: 'cubic-bezier(.2,.9,.3,1.2)' }
+        );
+      } catch (e) { /* ignore */ }
+    }
+
+    function setCollapsed(collapsed) {
+      if (state.collapsed === collapsed) return;
+
+      state.collapsed = collapsed;
+      applyCollapsedUI();
+      save();
+      applyPosition(false);
+      popIn(currentEl());
+    }
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setCollapsed(true);
+      });
+    }
+
+    fab.addEventListener('click', function () {
+      if (suppressClick) return;
+      setCollapsed(false);
+    });
+
+    /* 拖动后抑制紧随其后的 click */
+    dock.addEventListener('click', function (e) {
+      if (suppressClick) {
+        suppressClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    /* ---------- 拖动 ---------- */
+    function onPointerDown(e) {
+      if (dragInfo) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+      var t = e.target;
+
+      /* 面板内的按钮 / 进度条不触发拖动 */
+      if (t && t.closest &&
+          (t.closest('.music-btn') || t.closest('.music-progress'))) {
+        return;
+      }
+
+      cancelAnimations(currentEl());
+
+      var rect = dock.getBoundingClientRect();
+
+      dragInfo = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        originLeft: rect.left,
+        originTop: rect.top,
+        moved: false
+      };
+
+      window.addEventListener('pointermove', onPointerMove, { passive: false });
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+    }
+
+    function onPointerMove(e) {
+      if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+
+      var dx = e.clientX - dragInfo.startX;
+      var dy = e.clientY - dragInfo.startY;
+
+      if (!dragInfo.moved) {
+        if (Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) {
+          return;
+        }
+        dragInfo.moved = true;
+        dock.classList.add('dragging');
+      }
+
+      if (e.cancelable) e.preventDefault();
+
+      var el = currentEl();
+      var w = el.offsetWidth;
+      var h = el.offsetHeight;
+
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      var ins = insets();
+
+      var minLeft = MARGIN + ins.left;
+      var maxLeft = Math.max(minLeft, vw - MARGIN - ins.right - w);
+      var minTop = MARGIN + ins.top;
+      var maxTop = Math.max(minTop, vh - MARGIN - ins.bottom - h);
+
+      var left = clamp(dragInfo.originLeft + dx, minLeft, maxLeft);
+      var top = clamp(dragInfo.originTop + dy, minTop, maxTop);
+
+      dock.style.left = left + 'px';
+      dock.style.top = top + 'px';
+    }
+
+    function snapToEdge() {
+      var el = currentEl();
+      var rect = dock.getBoundingClientRect();
+      var vw = window.innerWidth;
+
+      var centerX = rect.left + rect.width / 2;
+      var centerY = rect.top + el.offsetHeight / 2;
+
+      state.side = centerX < vw / 2 ? 'left' : 'right';
+      state.centerY = centerY;
+
+      applyPosition(true);
+      save();
+    }
+
+    function endDrag(applySnap) {
+      if (!dragInfo) return;
+
+      var info = dragInfo;
+      dragInfo = null;
+
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+
+      dock.classList.remove('dragging');
+
+      if (!info.moved) return;
+
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 0);
+
+      if (applySnap) snapToEdge();
+    }
+
+    function onPointerUp(e) {
+      if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+      endDrag(true);
+    }
+
+    dock.addEventListener('pointerdown', onPointerDown);
+
+    /* 拖动中窗口失焦：安全收尾 */
+    window.addEventListener('blur', function () {
+      if (dragInfo) endDrag(true);
+    });
+
+    /* ---------- 视口变化 ---------- */
+    var resizeTimer = null;
+
+    window.addEventListener('resize', function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+
+      resizeTimer = setTimeout(function () {
+        if (dragInfo) return;
+        applyPosition(false);
+      }, 120);
+    });
+
+    window.addEventListener('orientationchange', function () {
+      setTimeout(function () {
+        if (dragInfo) return;
+        applyPosition(false);
+      }, 220);
+    });
+
+    /* ---------- 初始化 ---------- */
+    restore();
+    applyCollapsedUI();
+
+    requestAnimationFrame(function () {
+      applyPosition(false);
+      dock.classList.add('ready');
+    });
+
+  })();
+
+
+  /* =========================================================
+   * 4. 背景音乐播放器（音频逻辑 / 进度条）
    * ========================================================= */
   (function () {
     'use strict';
@@ -1167,18 +1683,15 @@
     var MAX_FAILURES = 30;
     var VOLUME = 0.35;
 
-    var COLLAPSE_KEY = 'mengyiyi_music_player_collapsed_v1';
-
     var audio = document.getElementById('bgm');
+    var dockEl = document.getElementById('music-dock');
     var toggle = document.getElementById('music-toggle');
-    var toggleIcon = document.getElementById('music-toggle-icon');
     var nextButton = document.getElementById('music-next');
     var statusEl = document.getElementById('music-status');
     var titleEl = document.getElementById('music-title');
 
-    var playerEl = document.getElementById('music-player');
-    var collapseBtn = document.getElementById('music-collapse');
-    var fab = document.getElementById('music-fab');
+    var progressEl = document.getElementById('music-progress');
+    var progressBar = document.getElementById('music-progress-bar');
 
     if (!audio) return;
 
@@ -1198,85 +1711,14 @@
     var waitingForGesture = false;
     var wasPlayingOnHide = false;
 
+    var seeking = false;
+    var seekRatio = 0;
+
     var watchdog = null;
     var playlistController = null;
 
     audio.volume = VOLUME;
     audio.preload = 'none';
-
-    /* =======================================================
-     * 折叠 / 展开
-     * ======================================================= */
-    function applyCollapsed(collapsed) {
-      if (playerEl) {
-        playerEl.classList.toggle('collapsed', collapsed);
-      }
-
-      if (fab) {
-        fab.classList.toggle('hidden', !collapsed);
-      }
-
-      if (collapseBtn) {
-        collapseBtn.title = collapsed ? '展开播放器' : '收起播放器';
-        collapseBtn.setAttribute(
-          'aria-label',
-          collapsed ? '展开播放器' : '收起播放器'
-        );
-      }
-    }
-
-    function saveCollapsed(collapsed) {
-      try {
-        localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0');
-      } catch (e) { /* 隐私模式忽略 */ }
-    }
-
-    function setCollapsed(collapsed, remember) {
-      applyCollapsed(collapsed);
-
-      if (remember) saveCollapsed(collapsed);
-    }
-
-    function initCollapseState() {
-      var saved = null;
-
-      try {
-        saved = localStorage.getItem(COLLAPSE_KEY);
-      } catch (e) { /* 忽略 */ }
-
-      if (saved === '1') {
-        applyCollapsed(true);
-        return;
-      }
-
-      if (saved === '0') {
-        applyCollapsed(false);
-        return;
-      }
-
-      /* 首次访问：窄屏默认收起，宽屏默认展开 */
-      var small = false;
-
-      try {
-        small = window.matchMedia('(max-width: 480px)').matches;
-      } catch (e) { /* 忽略 */ }
-
-      applyCollapsed(small);
-    }
-
-    initCollapseState();
-
-    if (collapseBtn) {
-      collapseBtn.addEventListener('click', function () {
-        setCollapsed(true, true);
-      });
-    }
-
-    if (fab) {
-      fab.addEventListener('click', function () {
-        setCollapsed(false, true);
-      });
-    }
 
     /* =======================================================
      * 基础 UI
@@ -1292,8 +1734,8 @@
     }
 
     function updateButton() {
-      if (toggleIcon) {
-        toggleIcon.textContent = audio.paused ? '▶' : 'Ⅱ';
+      if (dockEl) {
+        dockEl.classList.toggle('is-playing', !audio.paused);
       }
 
       if (toggle) {
@@ -1301,10 +1743,6 @@
           'aria-label',
           audio.paused ? '播放音乐' : '暂停音乐'
         );
-      }
-
-      if (fab) {
-        fab.classList.toggle('playing', !audio.paused);
       }
     }
 
@@ -1367,7 +1805,107 @@
       };
     }
 
-    /* 带超时的 JSON 请求 */
+    /* =======================================================
+     * 进度条
+     * ======================================================= */
+    function resetProgress() {
+      if (progressBar) progressBar.style.width = '0%';
+      if (progressEl) progressEl.setAttribute('aria-valuenow', '0');
+    }
+
+    function renderProgress(ratio) {
+      var pct = Math.max(0, Math.min(1, ratio)) * 100;
+
+      if (progressBar) progressBar.style.width = pct + '%';
+      if (progressEl) {
+        progressEl.setAttribute('aria-valuenow', String(Math.round(pct)));
+      }
+    }
+
+    audio.addEventListener('timeupdate', function () {
+      if (seeking) return;
+      if (!audio.duration || !isFinite(audio.duration)) return;
+
+      renderProgress(audio.currentTime / audio.duration);
+    });
+
+    audio.addEventListener('loadedmetadata', function () {
+      if (seeking) return;
+      if (!audio.duration || !isFinite(audio.duration)) return;
+
+      renderProgress(audio.currentTime / audio.duration);
+    });
+
+    if (progressEl) {
+      var seekFromEvent = function (e) {
+        var rect = progressEl.getBoundingClientRect();
+
+        if (!rect.width) return;
+
+        seekRatio = Math.max(
+          0,
+          Math.min(1, (e.clientX - rect.left) / rect.width)
+        );
+
+        renderProgress(seekRatio);
+      };
+
+      progressEl.addEventListener('pointerdown', function (e) {
+        if (!audio.duration || !isFinite(audio.duration)) return;
+
+        seeking = true;
+        progressEl.classList.add('seeking');
+
+        try { progressEl.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+
+        seekFromEvent(e);
+        e.preventDefault();
+      });
+
+      progressEl.addEventListener('pointermove', function (e) {
+        if (!seeking) return;
+        seekFromEvent(e);
+      });
+
+      var finishSeek = function (e) {
+        if (!seeking) return;
+
+        seekFromEvent(e);
+        seeking = false;
+        progressEl.classList.remove('seeking');
+
+        try { progressEl.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+
+        if (audio.duration && isFinite(audio.duration)) {
+          audio.currentTime = seekRatio * audio.duration;
+        }
+      };
+
+      progressEl.addEventListener('pointerup', finishSeek);
+      progressEl.addEventListener('pointercancel', function () {
+        seeking = false;
+        progressEl.classList.remove('seeking');
+      });
+
+      /* 键盘可访问 */
+      progressEl.addEventListener('keydown', function (e) {
+        if (!audio.duration || !isFinite(audio.duration)) return;
+
+        var step = 5;
+
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          audio.currentTime = Math.min(audio.duration, audio.currentTime + step);
+          e.preventDefault();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          audio.currentTime = Math.max(0, audio.currentTime - step);
+          e.preventDefault();
+        }
+      });
+    }
+
+    /* =======================================================
+     * 网络请求
+     * ======================================================= */
     function requestJSON(url, timeout) {
       return new Promise(function (resolve, reject) {
         var controller =
@@ -1420,7 +1958,9 @@
       });
     }
 
-    /* 获取歌单 */
+    /* =======================================================
+     * 歌单
+     * ======================================================= */
     function fetchPlaylist() {
       if (loadingPlaylist || destroyed) return;
 
@@ -1507,7 +2047,9 @@
         });
     }
 
-    /* 音频播放 */
+    /* =======================================================
+     * 播放控制
+     * ======================================================= */
     function playAudio(token) {
       if (
         token !== currentToken ||
@@ -1538,7 +2080,6 @@
       }
     }
 
-    /* 播放错误处理 */
     function handlePlayError(error, token) {
       if (token !== currentToken) return;
 
@@ -1565,7 +2106,6 @@
       failCurrent(token);
     }
 
-    /* 加载超时 */
     function startWatchdog(token) {
       clearWatchdog();
 
@@ -1592,7 +2132,6 @@
       }, PLAY_TIMEOUT);
     }
 
-    /* 歌曲失败 */
     function failCurrent(token) {
       if (
         token !== currentToken ||
@@ -1661,7 +2200,6 @@
       skipCurrent(token);
     }
 
-    /* 跳过当前歌曲 */
     function skipCurrent(token) {
       if (
         token !== currentToken ||
@@ -1684,6 +2222,8 @@
       audio.removeAttribute('src');
       audio.load();
 
+      resetProgress();
+
       if (failures >= MAX_FAILURES) {
         setStatus(
           '连续播放失败次数过多',
@@ -1701,7 +2241,6 @@
       }, 500);
     }
 
-    /* 下一首 */
     function nextSong() {
       if (destroyed) return;
 
@@ -1730,6 +2269,7 @@
       currentSource = 'meting';
 
       clearWatchdog();
+      resetProgress();
 
       audio.pause();
 
@@ -1747,7 +2287,6 @@
       playAudio(token);
     }
 
-    /* 恢复播放 */
     function resumeAudio() {
       if (destroyed) return;
 
@@ -1775,7 +2314,9 @@
       playAudio(currentToken);
     }
 
-    /* 播放暂停按钮 */
+    /* =======================================================
+     * 事件绑定
+     * ======================================================= */
     if (toggle) {
       toggle.addEventListener('click', function () {
         if (audio.paused) {
@@ -1786,7 +2327,6 @@
       });
     }
 
-    /* 下一首按钮 */
     if (nextButton) {
       nextButton.addEventListener('click', function () {
         failures = 0;
@@ -1794,7 +2334,6 @@
       });
     }
 
-    /* 播放成功 */
     audio.addEventListener('playing', function () {
       clearWatchdog();
 
@@ -1812,7 +2351,6 @@
       updateButton();
     });
 
-    /* 暂停 */
     audio.addEventListener('pause', function () {
       updateButton();
 
@@ -1829,7 +2367,6 @@
       }
     });
 
-    /* 歌曲结束 */
     audio.addEventListener('ended', function () {
       if (destroyed) return;
 
@@ -1838,7 +2375,6 @@
       nextSong();
     });
 
-    /* 音频错误 */
     audio.addEventListener('error', function () {
       if (
         destroyed ||
@@ -1852,7 +2388,6 @@
       failCurrent(currentToken);
     });
 
-    /* 缓冲 */
     audio.addEventListener('waiting', function () {
       if (!currentSong || destroyed) return;
 
@@ -1862,7 +2397,6 @@
       );
     });
 
-    /* 可播放 */
     audio.addEventListener('canplay', function () {
       if (
         !currentSong ||
@@ -1878,7 +2412,7 @@
       );
     });
 
-    /* 页面切回前台时刷新按钮状态 */
+    /* 切回前台时刷新按钮状态 */
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) {
         updateButton();
@@ -1887,8 +2421,6 @@
 
     /* =======================================================
      * 生命周期：兼容 bfcache
-     *  - 进入 bfcache 只暂停，返回后可以继续控制
-     *  - 真正卸载时才彻底销毁
      * ======================================================= */
     window.addEventListener('pagehide', function (e) {
       clearWatchdog();
@@ -1898,7 +2430,7 @@
 
         try {
           audio.pause();
-        } catch (err) { /* 忽略 */ }
+        } catch (err) { /* ignore */ }
 
         return;
       }
@@ -1928,8 +2460,6 @@
       }
 
       if (wasPlayingOnHide && currentSong) {
-        wasPlayingOnHide = false;
-
         playAudio(currentToken);
       }
 
