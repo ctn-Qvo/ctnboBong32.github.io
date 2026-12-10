@@ -9,7 +9,6 @@
   <meta http-equiv="Expires" content="0">
   <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <!-- 网站图标：仅保留 ICO（建议 256×256 多尺寸容器） -->
   <link rel="shortcut icon" href="/favicon.ico?v=2">
   <meta name="theme-color" content="#75CCFF">
 
@@ -57,7 +56,7 @@
     #devtools-mask h2 { font-size: 22px; margin: 0 0 8px; color: #ff7a8a; }
 
     /* =========================================================
-     * 音乐播放器
+     * 音乐播放器（保持不变）
      * ========================================================= */
     .music-dock {
       position: fixed;
@@ -258,23 +257,23 @@
     }
 
     /* =========================================================
-     * 液态玻璃访问量卡片（基础样式）
+     * 液态玻璃「总访问量」迷你卡片
      * ========================================================= */
     .glass-visit-card {
       position: relative;
-      width: min(360px, calc(100vw - 40px));
-      margin: 28px auto 0;
+      width: 130px;
+      margin: 16px auto 0;
       padding: 1px;
-      border-radius: 22px;
+      border-radius: 14px;
       background: linear-gradient(135deg,
         rgba(255,255,255,.35) 0%,
         rgba(255,255,255,.08) 35%,
         rgba(255,255,255,.06) 65%,
         rgba(255,255,255,.25) 100%);
       box-shadow:
-        0 10px 40px rgba(0,0,0,.28),
-        0 2px 8px rgba(0,0,0,.15),
-        inset 0 1px 0 rgba(255,255,255,.3);
+        0 6px 18px rgba(0,0,0,.22),
+        0 1px 4px rgba(0,0,0,.12),
+        inset 0 1px 0 rgba(255,255,255,.28);
       isolation: isolate;
       overflow: hidden;
       font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -284,13 +283,13 @@
       content: '';
       position: absolute;
       inset: 0;
-      border-radius: 21px;
+      border-radius: 13px;
       background:
         radial-gradient(120% 80% at 20% 0%, rgba(180,210,255,.18), transparent 60%),
         radial-gradient(100% 80% at 100% 100%, rgba(220,180,255,.16), transparent 60%),
         rgba(255,255,255,.04);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
       z-index: 0;
     }
 
@@ -299,13 +298,12 @@
       inset: -40%;
       background:
         radial-gradient(circle at 25% 30%, rgba(120,180,255,.45), transparent 40%),
-        radial-gradient(circle at 75% 70%, rgba(200,140,255,.35), transparent 45%),
-        radial-gradient(circle at 50% 100%, rgba(255,160,200,.25), transparent 50%);
-      filter: blur(36px);
-      animation: glass-morph 14s ease-in-out infinite;
+        radial-gradient(circle at 75% 70%, rgba(200,140,255,.35), transparent 45%);
+      filter: blur(20px);
+      animation: glass-morph 18s ease-in-out infinite;
       pointer-events: none;
       z-index: 0;
-      opacity: .85;
+      opacity: .55;
       will-change: transform;
     }
     @keyframes glass-morph {
@@ -325,193 +323,51 @@
         rgba(255,255,255,.18) 55%,
         transparent 70%);
       transform: skewX(-18deg);
-      animation: glass-shine 7s ease-in-out infinite;
+      animation: glass-shine 9s ease-in-out infinite;
       pointer-events: none;
       z-index: 2;
       mix-blend-mode: overlay;
+      opacity: .55;
     }
     @keyframes glass-shine {
       0%, 55%, 100% { left: -60%; }
       25% { left: 120%; }
     }
 
-    .glass-visit-content {
+    .glass-visit-body {
       position: relative;
       z-index: 1;
-      padding: 18px 22px 20px;
-      border-radius: 21px;
-      color: #fff;
-    }
-
-    .glass-visit-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 12.5px;
-      letter-spacing: .08em;
-      color: rgba(255,255,255,.72);
-      text-transform: uppercase;
-    }
-
-    .glass-visit-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px; height: 22px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(140,180,255,.5), rgba(200,140,255,.4));
-      font-size: 11px;
-      color: #fff;
-      box-shadow:
-        0 0 12px rgba(140,180,255,.5),
-        inset 0 1px 0 rgba(255,255,255,.4);
-    }
-
-    .glass-visit-stats {
-      display: flex;
-      align-items: stretch;
-      gap: 0;
-    }
-
-    .glass-visit-item {
-      flex: 1;
+      padding: 7px 10px 8px;
+      border-radius: 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      padding: 4px 0;
+      gap: 1px;
+      color: #fff;
     }
 
     .glass-visit-label {
-      font-size: 11px;
+      font-size: 9.5px;
+      letter-spacing: .08em;
       color: rgba(255,255,255,.55);
-      letter-spacing: .05em;
     }
 
     .glass-visit-value {
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      letter-spacing: .02em;
-      line-height: 1.15;
+      line-height: 1.1;
       background: linear-gradient(135deg, #ffffff 0%, #cfe0ff 50%, #e6c8ff 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 12px rgba(140,180,255,.45));
-      transition: opacity .3s ease;
-    }
-    .glass-visit-value.is-loading { opacity: .35; }
-
-    .glass-visit-unit {
-      font-size: 10.5px;
-      color: rgba(255,255,255,.45);
-    }
-
-    .glass-visit-divider {
-      width: 1px;
-      margin: 4px 6px;
-      background: linear-gradient(180deg,
-        transparent,
-        rgba(255,255,255,.25),
-        transparent);
-      align-self: stretch;
+      filter: drop-shadow(0 0 8px rgba(140,180,255,.45));
     }
 
     @media (max-width: 520px) {
-      .glass-visit-card { width: calc(100vw - 32px); margin-top: 22px; }
-      .glass-visit-content { padding: 15px 16px 17px; }
-      .glass-visit-value { font-size: 23px; }
-      .glass-visit-header { font-size: 11.5px; }
-    }
-
-    /* =========================================================
-     * 液态玻璃访问量卡片 — Compact Edition 覆盖
-     * ========================================================= */
-    .glass-visit-card {
-      width: min(310px, calc(100vw - 40px));
-      margin: 20px auto 0;
-      border-radius: 18px;
-      box-shadow:
-        0 8px 28px rgba(0,0,0,.22),
-        0 2px 6px rgba(0,0,0,.12),
-        inset 0 1px 0 rgba(255,255,255,.28);
-    }
-    .glass-visit-card::before {
-      border-radius: 17px;
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-    }
-    .glass-visit-glow {
-      filter: blur(26px);
-      opacity: .65;
-      animation-duration: 18s;
-    }
-    .glass-visit-shine {
-      opacity: .65;
-      animation-duration: 9s;
-    }
-    .glass-visit-content {
-      padding: 13px 16px 12px;
-      border-radius: 17px;
-    }
-    .glass-visit-header {
-      gap: 7px;
-      margin-bottom: 9px;
-      font-size: 11px;
-      letter-spacing: .06em;
-    }
-    .glass-visit-icon {
-      width: 19px;
-      height: 19px;
-      font-size: 10px;
-    }
-    .glass-visit-item {
-      gap: 3px;
-      padding: 2px 0;
-    }
-    .glass-visit-label { font-size: 10px; }
-    .glass-visit-value {
-      font-size: 23px;
-      line-height: 1.2;
-      letter-spacing: 0;
-    }
-    .glass-visit-unit { font-size: 9px; }
-    .glass-visit-divider { margin: 3px 5px; }
-
-    .glass-visit-footer {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 9px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255,255,255,.10);
-      color: rgba(255,255,255,.48);
-      font-size: 9px;
-    }
-    .glass-status-dot {
-      width: 6px;
-      height: 6px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: #73e6b0;
-      box-shadow: 0 0 8px rgba(115,230,176,.65);
-    }
-    .glass-status-dot.error {
-      background: #ff8795;
-      box-shadow: 0 0 8px rgba(255,135,149,.5);
-    }
-
-    @media (max-width: 520px) {
-      .glass-visit-card {
-        width: min(290px, calc(100vw - 40px));
-        margin-top: 16px;
-        border-radius: 17px;
-      }
-      .glass-visit-content { padding: 12px 14px 11px; }
-      .glass-visit-value { font-size: 21px; }
+      .glass-visit-card { width: 118px; margin-top: 14px; }
+      .glass-visit-body { padding: 6px 8px 7px; }
+      .glass-visit-value { font-size: 20px; }
     }
   </style>
 </head>
@@ -638,37 +494,13 @@
         <h3>依依&个人网站</h3>
         <p>蘑菇森林的尽头，新世界的起点</p>
 
-        <!-- 液态玻璃访问量卡片 -->
-        <div class="glass-visit-card" id="glass-visit-card">
+        <!-- 液态玻璃「总访问量」迷你卡片 -->
+        <div class="glass-visit-card">
           <div class="glass-visit-glow" aria-hidden="true"></div>
           <div class="glass-visit-shine" aria-hidden="true"></div>
-
-          <div class="glass-visit-content">
-            <div class="glass-visit-header">
-              <span class="glass-visit-icon" aria-hidden="true">◎</span>
-              <span>站点访问统计</span>
-            </div>
-
-            <div class="glass-visit-stats">
-              <div class="glass-visit-item">
-                <span class="glass-visit-label">总访问量</span>
-                <span class="glass-visit-value is-loading" id="vercount_value_site_pv">--</span>
-                <span class="glass-visit-unit">次</span>
-              </div>
-
-              <div class="glass-visit-divider" aria-hidden="true"></div>
-
-              <div class="glass-visit-item">
-                <span class="glass-visit-label">总访客数</span>
-                <span class="glass-visit-value is-loading" id="vercount_value_site_uv">--</span>
-                <span class="glass-visit-unit">人</span>
-              </div>
-            </div>
-
-            <div class="glass-visit-footer" id="glass-visit-status">
-              <span class="glass-status-dot"></span>
-              正在连接统计服务...
-            </div>
+          <div class="glass-visit-body">
+            <span class="glass-visit-label">总访问量</span>
+            <span class="glass-visit-value" id="total-visit-display">--</span>
           </div>
         </div>
 
@@ -713,14 +545,14 @@
   <script src="js/page.3a0791a3.js"></script>
   <script src="js/stats.js" charset="UTF-8"></script>
 
-  <!-- Vercount：直接填充液态玻璃卡片数字 -->
+  <!-- Vercount：主数据源 -->
   <script
     id="vercount-script"
     src="https://events.vercount.one/js"
     defer
   ></script>
 
-  <!-- 51.LA：后台详细分析采集 -->
+  <!-- 51.LA：后台采集 + 降级数据源 -->
   <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
   <script>
     LA.init({
@@ -767,7 +599,7 @@
   })();
 
   /* =========================================================
-   * 2. 全站头像加载管理器
+   * 2. 全站头像加载管理器（保持不变）
    * ========================================================= */
   (function () {
     'use strict';
@@ -913,7 +745,7 @@
   })();
 
   /* =========================================================
-   * 3. 播放器外壳：拖动 / 吸附 / 折叠 / 位置记忆
+   * 3. 播放器外壳（保持不变）
    * ========================================================= */
   (function () {
     'use strict';
@@ -1052,7 +884,7 @@
   })();
 
   /* =========================================================
-   * 4. 背景音乐播放器
+   * 4. 背景音乐播放器（保持不变）
    * ========================================================= */
   (function () {
     'use strict';
@@ -1278,161 +1110,86 @@
   })();
 
   /* =========================================================
-   * 5. Vercount 访问量统计
-   * 直接绑定官方 ID，不再使用 Busuanzi 隐藏数据源
+   * 5. 总访问量显示：Vercount 主源 + 51.LA 降级
    * ========================================================= */
   (function () {
     'use strict';
 
-    var pv = document.getElementById('vercount_value_site_pv');
-    var uv = document.getElementById('vercount_value_site_uv');
-    var status = document.getElementById('glass-visit-status');
-    var script = document.getElementById('vercount-script');
+    var display = document.getElementById('total-visit-display');
+    if (!display) return;
 
-    if (!pv || !uv) return;
+    var vercountScript = document.getElementById('vercount-script');
+    var LA_SITE_ID = '3S5u4VwGE2INf4h0';
+    var fallbackTimer = null;
+    var resolved = false;
 
-    var finished = false;
-    var attempts = 0;
-    var maxAttempts = 40;
-    var timer = null;
-    var observer = null;
-
-    function formatNumber(value) {
-      var str = String(value == null ? '' : value).trim();
-
-      /* 已经是格式化文本（含单位），直接返回 */
-      if (/[万亿]/.test(str)) return str;
-
-      var num = Number(str.replace(/,/g, ''));
-
-      if (!Number.isFinite(num) || num < 0) return null;
-
-      if (num >= 100000000) {
-        return (num / 100000000).toFixed(2) + '亿';
-      }
-
-      if (num >= 10000) {
-        return (num / 10000).toFixed(1) + '万';
-      }
-
-      return Math.floor(num).toLocaleString('zh-CN');
+    function setDisplay(value) {
+      if (resolved) return;
+      var num = Number(String(value == null ? '' : value).replace(/,/g, ''));
+      if (!Number.isFinite(num) || num < 0) return;
+      resolved = true;
+      clearTimeout(fallbackTimer);
+      if (num >= 100000000) display.textContent = (num / 100000000).toFixed(1) + '亿';
+      else if (num >= 10000) display.textContent = (num / 10000).toFixed(1) + '万';
+      else display.textContent = Math.floor(num).toLocaleString('zh-CN');
     }
 
-    function setStatus(message, error) {
-      if (!status) return;
-
-      status.innerHTML =
-        '<span class="glass-status-dot' +
-        (error ? ' error' : '') +
-        '"></span>' +
-        message;
+    function tryFallback() {
+      if (resolved) return;
+      console.warn('[统计] Vercount 超时，尝试 51.LA 降级');
+      fetch('https://v6-widget.51.la/v6/' + LA_SITE_ID + '/quote.js')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(function (js) {
+          var nums = js.match(/<span>(\d+)<\/span>/g);
+          if (!nums || nums.length < 7) throw new Error('51.LA 数据格式异常');
+          var totalPv = nums[6].replace(/<\/?span>/g, '');
+          setDisplay(totalPv);
+        })
+        .catch(function (err) {
+          console.warn('[统计] 51.LA 降级也失败:', err);
+          if (!resolved) display.textContent = '--';
+        });
     }
 
-    function readStats() {
-      function readOne(el) {
-        var current = el.textContent.trim();
+    function watchVercount() {
+      var pvEl = document.getElementById('vercount_value_site_pv');
+      if (!pvEl) return;
 
-        /* 如果当前文本是我们之前格式化的结果，用保存的原始数字 */
-        var raw = (
-          el.dataset.formattedValue === current &&
-          el.dataset.rawValue
-        ) ? el.dataset.rawValue : current;
+      if (pvEl.textContent && /^\d[\d,]*$/.test(pvEl.textContent.trim())) {
+        setDisplay(pvEl.textContent);
+        return;
+      }
 
-        var formatted = formatNumber(raw);
-
-        if (formatted === null) return null;
-
-        el.dataset.rawValue = raw;
-        el.dataset.formattedValue = formatted;
-
-        if (current !== formatted) {
-          el.textContent = formatted;
+      var observer = new MutationObserver(function () {
+        var txt = pvEl.textContent.trim();
+        if (/^\d[\d,]*$/.test(txt)) {
+          setDisplay(txt);
+          observer.disconnect();
         }
-
-        el.classList.remove('is-loading');
-        return formatted;
-      }
-
-      var formattedPV = readOne(pv);
-      var formattedUV = readOne(uv);
-
-      if (formattedPV !== null && formattedUV !== null) {
-        finished = true;
-        setStatus('统计数据已同步');
-
-        if (timer) clearInterval(timer);
-        if (observer) observer.disconnect();
-
-        return true;
-      }
-
-      return false;
+      });
+      observer.observe(pvEl, { childList: true, characterData: true, subtree: true });
     }
 
-    function fail() {
-      if (finished) return;
-
-      if (timer) clearInterval(timer);
-      if (observer) observer.disconnect();
-
-      pv.classList.remove('is-loading');
-      uv.classList.remove('is-loading');
-
-      if (pv.textContent.trim() === '--') {
-        pv.textContent = '暂不可用';
-      }
-
-      if (uv.textContent.trim() === '--') {
-        uv.textContent = '暂不可用';
-      }
-
-      setStatus('统计服务暂时无法连接', true);
-    }
-
-    function initialize() {
-      if (readStats()) return;
-
-      if (typeof MutationObserver !== 'undefined') {
-        observer = new MutationObserver(function () {
-          if (readStats()) return;
-        });
-
-        observer.observe(pv, {
-          childList: true,
-          characterData: true,
-          subtree: true
-        });
-
-        observer.observe(uv, {
-          childList: true,
-          characterData: true,
-          subtree: true
-        });
-      }
-
-      timer = setInterval(function () {
-        attempts++;
-
-        if (readStats()) return;
-
-        if (attempts >= maxAttempts) {
-          fail();
-        }
-      }, 500);
-
-      if (script) {
-        script.addEventListener('error', function () {
-          fail();
-        }, { once: true });
-      }
-    }
+    // 创建一个隐藏的 Vercount 元素用于读取数据
+    var hidden = document.createElement('span');
+    hidden.id = 'vercount_value_site_pv';
+    hidden.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;';
+    hidden.textContent = '';
+    document.body.appendChild(hidden);
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initialize, {
-        once: true
-      });
+      document.addEventListener('DOMContentLoaded', watchVercount);
     } else {
-      initialize();
+      watchVercount();
+    }
+
+    fallbackTimer = setTimeout(tryFallback, 8000);
+
+    if (vercountScript) {
+      vercountScript.addEventListener('error', function () {
+        clearTimeout(fallbackTimer);
+        tryFallback();
+      }, { once: true });
     }
   })();
   </script>
