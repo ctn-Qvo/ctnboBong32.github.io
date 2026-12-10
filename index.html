@@ -80,7 +80,7 @@
   <nav>
     <a href="/" class="active">主站</a>
     <a class="clip"></a>
-    <a href="//r2.ctn32.us.kgi/">存储R2</a>
+    <a href="//r2.ctn32.us.kg/">存储R2</a>
     <a href="//gh-porxy.ctn32.us.kg">github加速</a>
     <a href="//github.com/ctn-Qvo">依依&github</a>
     <a class="clip"></a>
@@ -408,7 +408,7 @@
   <script type="text/javascript" src="js/stats.js" charset="UTF-8"></script>
 
   <!-- 背景音乐播放器 -->
-  <audio id="bgm" preload="none"></audio>
+  <audio id="bgm" preload="auto"></audio>
 
   <script>
   /* ========== 屏蔽 F12 / 开发者工具 ========== */
@@ -450,125 +450,260 @@
   /* ========== 背景音乐 ========== */
   (function () {
     var PLAYLIST_API = 'https://api.injahow.cn/meting/?server=netease&type=playlist&id=3778678';
-    var audio = document.getElementById('bgm');
-    var songs = [];
-    var started = false;
 
-    function playRandom() {
-      if (!songs.length) return;
-      var s = songs[Math.floor(Math.random() * songs.length)];
-      audio.src = s.url;
-      audio.play().then(function () { started = true; }).catch(function () { started = false; });
+    var audio       = document.getElementById('bgm');
+    var songList    = [];   // 整个歌单（已过滤出可播放直链）
+    var pool        = [];   // 待播放队列（洗牌后逐首取）
+    var loaded      = false;
+    var watchdog    = null;
+    var tries       = 0;
+    var MAX_TRIES   = 15;   // 连续失败上限，避免死循环
+
+    function clearWatchdog() {
+      if (watchdog) { clearTimeout(watchdog); watchdog = null; }
     }
 
-    audio.addEventListener('ended', playRandom);
+    /* 过滤掉没有直链的曲目（会员歌 / 下架歌 直接丢掉，不会白等） */
+    function normalize(list) {
+      if (!Array.isArray(list)) return [];
+      var out = [];
+      list.forEach(function (s) {
+        if (!s) return;
+        var url = s.url || s.src || '';
+        if (typeof url !== 'string') return;
+        url = url.trim();
+        if (!/^https?:\/\//i.test(url)) return;
+        out.push({
+          name:   s.name   || s.title  || '',
+          artist: s.artist || s.author || '',
+          url:    url
+        });
+      });
+      return out;
+    }
 
-    fetch(PLAYLIST_API, { cache: 'no-store' })
+    function shuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      return arr;
+    }
+
+    function refill() {
+      if (!pool.length && songList.length) {
+        pool = shuffle(songList.slice());
+      }
+    }
+
+    function next() {
+      clearWatchdog();
+      if (!loaded) return;
+
+      if (tries++ > MAX_TRIES) {
+        console.warn('音乐源暂时不可用，已停止自动重试');
+        return;
+      }
+
+      refill();
+      if (!pool.length) return;
+
+      var song = pool.shift();
+      audio.src = song.url;
+      audio.load();
+
+      /* 6 秒内没真正出声 → 这首放不了（会员/失效），立刻换下一首 */
+      watchdog = setTimeout(function () {
+        if (audio.paused || audio.readyState < 2) next();
+      }, 6000);
+
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function (err) {
+          var n = err && err.name;
+          if (n === 'NotAllowedError') {
+            clearWatchdog();        // 被自动播放策略拦了，等用户点击
+          } else if (n !== 'AbortError') {
+            next();                 // 资源本身放不了 → 换下一首
+          }
+        });
+      }
+    }
+
+    audio.addEventListener('playing', function () {
+      clearWatchdog();
+      tries = 0;                    // 播放成功，重置失败计数
+    });
+
+    audio.addEventListener('error', function () {
+      if (audio.src) next();
+    });
+
+    audio.addEventListener('ended', function () {
+      next();
+    });
+
+    /* 用户首次交互后开始播放（符合浏览器自动播放策略） */
+    function kick() {
+      if (!loaded || !audio.paused) return;
+      if (!audio.src) { next(); return; }
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    document.addEventListener('click', kick);
+    document.addEventListener('touchstart', kick);
+    document.addEventListener('keydown', kick);
+
+    /* 拉取歌单：不加时间戳，走浏览器正常缓存 */
+    fetch(PLAYLIST_API, { headers: { 'Accept': 'application/json' } })
       .then(function (res) { return res.json(); })
       .then(function (list) {
-        songs = Array.isArray(list) ? list : [];
-        if (!songs.length) return;
-        playRandom();
-        document.addEventListener('click', function once() {
-          if (audio.paused && !started) playRandom();
-          document.removeEventListener('click', once);
-        }, { once: true });
+        songList = normalize(list);
+        loaded = true;
+
+        if (!songList.length) {
+          console.warn('歌单里没有可播放的曲目');
+          return;
+        }
+
+        pool = shuffle(songList.slice());
+        next();
       })
-      .catch(function (err) { console.error('背景音乐加载失败：', err); });
+      .catch(function (err) {
+        console.error('背景音乐加载失败：', err);
+      });
   })();
 
-  /* ========== 朋友头像 & 昵称：主 API = avatar-api.ctn32.us.kg ========== */
+  /* ========== 朋友头像 & 昵称 ========== */
   (function () {
-    var WORKER = 'https://avatar-api.ctn32.us.kg/';
-    var UAPIS  = 'https://uapis.cn/api/v1/social/bilibili/userinfo?uid=';
+    var WORKER   = 'https://avatar-api.ctn32.us.kg/';
+    var UAPIS    = 'https://uapis.cn/api/v1/social/bilibili/userinfo?uid=';
+    var TIMEOUT  = 3500;
 
-    /* 尝试加载一个图片地址；成功 → 淡入；失败/超时 → 执行 next() */
-    function tryLoad(img, url, next) {
-      var done = false;
-      var timer = setTimeout(function () {
-        if (!done) { done = true; next(); }
-      }, 8000);
+    var DEFAULT_AVATAR = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+      '<circle cx="50" cy="50" r="50" fill="#3a3f5c"/>' +
+      '<circle cx="50" cy="38" r="15" fill="#9aa3c7"/>' +
+      '<path d="M20 88a30 30 0 0 1 60 0z" fill="#9aa3c7"/></svg>'
+    );
 
-      img.onload = function () {
-        if (!done) {
+    /* 探测一张图能不能加载出来，成功返回 url，失败/超时 reject */
+    function probe(url, timeout) {
+      return new Promise(function (resolve, reject) {
+        var done = false;
+        var probeImg = new Image();
+        probeImg.referrerPolicy = 'no-referrer';
+
+        var timer = setTimeout(function () {
+          if (done) return;
+          done = true;
+          probeImg.src = '';
+          reject(new Error('timeout'));
+        }, timeout || TIMEOUT);
+
+        probeImg.onload = function () {
+          if (done) return;
           done = true;
           clearTimeout(timer);
-          img.classList.add('loaded');   // 完整加载完才显示
-        }
-      };
-      img.onerror = function () {
-        if (!done) {
+          resolve(url);
+        };
+        probeImg.onerror = function () {
+          if (done) return;
           done = true;
           clearTimeout(timer);
-          next();
-        }
-      };
+          reject(new Error('error'));
+        };
 
-      img.referrerPolicy = 'no-referrer';
-      img.src = url;
-    }
-
-    /* 头像链：Worker → wsrv.nl(需 face) → unavatar → 默认 */
-    function startAvatar(img, uid) {
-      var primary = WORKER + '?uid=' + uid + '&avatar';
-
-      tryLoad(img, primary, function () {
-        // 主 API 失败，取 face 走 wsrv 备用
-        fetch(UAPIS + uid, { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
-          .then(function (r) { return r.json(); })
-          .then(function (j) {
-            var face = (j && j.face) ? j.face : '';
-            if (face) {
-              tryLoad(img, 'https://wsrv.nl/?url=' + encodeURIComponent(face) + '&q=100', function () {
-                tryLoad(img, 'https://unavatar.io/bilibili/' + uid + '?fallback=false', function () {
-                  img.classList.add('loaded');
-                });
-              });
-            } else {
-              tryLoad(img, 'https://unavatar.io/bilibili/' + uid + '?fallback=false', function () {
-                img.classList.add('loaded');
-              });
-            }
-          })
-          .catch(function () {
-            tryLoad(img, 'https://unavatar.io/bilibili/' + uid + '?fallback=false', function () {
-              img.classList.add('loaded');
-            });
-          });
+        probeImg.src = url;
       });
     }
 
-    /* 昵称链：Worker &name → uapis → 保留静态名 */
+    /* 多源并行竞速：谁先成功用谁，不再干等慢的那个 */
+    function firstOk(urls, timeout) {
+      return new Promise(function (resolve, reject) {
+        if (!urls.length) { reject(new Error('no urls')); return; }
+
+        var left = urls.length;
+        var settled = false;
+
+        urls.forEach(function (url) {
+          probe(url, timeout).then(function (ok) {
+            if (settled) return;
+            settled = true;
+            resolve(ok);
+          }).catch(function () {
+            left--;
+            if (!settled && left === 0) {
+              settled = true;
+              reject(new Error('all failed'));
+            }
+          });
+        });
+      });
+    }
+
+    function applyTo(img, url) {
+      img.onload  = function () { img.classList.add('loaded'); };
+      img.onerror = function () { img.classList.add('loaded'); };
+      img.src = url;
+      /* 命中缓存时 onload 可能不触发，补一刀 */
+      if (img.complete && img.naturalWidth) img.classList.add('loaded');
+    }
+
+    function startAvatar(img, uid) {
+      /* 直接请求，不再拼接时间戳；浏览器缓存可以正常命中 */
+      firstOk([
+        WORKER + '?uid=' + uid + '&avatar',
+        'https://unavatar.io/bilibili/' + uid + '?fallback=false'
+      ], TIMEOUT)
+        .then(function (url) { applyTo(img, url); })
+        .catch(function () { applyTo(img, DEFAULT_AVATAR); });
+    }
+
+    function fetchJSON(url, timeout) {
+      var ctrl  = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeout || 5000) : null;
+
+      return fetch(url, {
+        headers: { 'Accept': 'application/json' },
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (timer) clearTimeout(timer);
+        return j;
+      }, function (e) {
+        if (timer) clearTimeout(timer);
+        throw e;
+      });
+    }
+
     function startName(nameEl, uid) {
       if (!nameEl) return;
 
-      fetch(WORKER + '?uid=' + uid + '&name', {
-        headers: { 'Accept': 'application/json' },
-        cache: 'no-store'
-      })
-        .then(function (r) { return r.json(); })
+      fetchJSON(WORKER + '?uid=' + uid + '&name', 4000)
         .then(function (j) {
-          if (j && j.name) {
-            nameEl.textContent = j.name;
-            return;
-          }
+          if (j && j.name) return j.name;
           throw new Error('empty name');
         })
         .catch(function () {
-          fetch(UAPIS + uid, { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
-            .then(function (r) { return r.json(); })
-            .then(function (j) {
-              if (j && j.name) nameEl.textContent = j.name;
-            })
-            .catch(function () {});
-        });
+          return fetchJSON(UAPIS + uid, 4000).then(function (j) {
+            return (j && j.name) || null;
+          });
+        })
+        .then(function (name) {
+          if (name) nameEl.textContent = name;
+        })
+        .catch(function () {});
     }
 
-    document.querySelectorAll('.gate .item img[data-uid]').forEach(function (img) {
+    var imgs = document.querySelectorAll('.gate .item img[data-uid]');
+    Array.prototype.forEach.call(imgs, function (img) {
       var uid = img.getAttribute('data-uid');
       if (!uid) return;
 
-      var item = img.closest('.item');
+      var item   = img.closest('.item');
       var nameEl = item ? item.querySelector('.inner h5') : null;
 
       startAvatar(img, uid);
