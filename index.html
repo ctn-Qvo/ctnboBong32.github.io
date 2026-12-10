@@ -9,19 +9,17 @@
   <meta http-equiv="Expires" content="0">
   <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <!-- 洛天依风格 SVG favicon（内联，无外部请求） -->
+  <!-- 洛天依风格 SVG favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='tianyiBlue' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238AD8FF'/%3E%3Cstop offset='100%25' stop-color='%2366CCFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23tianyiBlue)'/%3E%3Cpath d='M64 28v28.5a12.5 12.5 0 1 1-6-10.8V38l-18 4v20.5a12.5 12.5 0 1 1-6-10.8V32l30-4z' fill='%23FFFFFF'/%3E%3C/svg%3E">
 
   <title>依依&个人网站 - Mengyiyi</title>
   <meta name="description" content="mengyiyi的个人网站，期待与更多的人相遇！">
   <meta name="keywords" content="洛天依忠实粉丝">
-  <link rel="apple-touch-icon-precomposed" href="images/avatar.bab2b7d4.jpeg">
 
   <link rel="stylesheet" href="css/h.9c69ed6c.css">
   <link rel="stylesheet" href="css/nekotora.99cf6f8c.css">
 
   <style>
-    /* 安全区变量（供 JS 读取） */
     :root {
       --sa-top: env(safe-area-inset-top, 0px);
       --sa-right: env(safe-area-inset-right, 0px);
@@ -35,16 +33,9 @@
       background: rgba(255,255,255,.08);
       border-radius: 50%;
     }
+    .gate .item img[data-uid].loaded { opacity: 1; }
+    .introduct .avatar { background: rgba(255,255,255,.08); }
 
-    .gate .item img[data-uid].loaded {
-      opacity: 1;
-    }
-
-    .introduct .avatar {
-      background: rgba(255,255,255,.08);
-    }
-
-    /* 开发者工具提示 */
     #devtools-mask {
       display: none;
       position: fixed;
@@ -61,32 +52,21 @@
       line-height: 1.9;
       font-size: 16px;
     }
-
-    #devtools-mask.show {
-      display: flex;
-    }
-
-    #devtools-mask h2 {
-      font-size: 22px;
-      margin: 0 0 8px;
-      color: #ff7a8a;
-    }
+    #devtools-mask.show { display: flex; }
+    #devtools-mask h2 { font-size: 22px; margin: 0 0 8px; color: #ff7a8a; }
 
     /* =========================================================
-     * 音乐播放器 —— 可拖动 / 边缘吸附 / 可折叠
+     * 音乐播放器
      * ========================================================= */
-
-    /* 定位容器：位置完全由 JS 的 left/top 控制 */
     .music-dock {
       position: fixed;
-      left: 0;
-      top: 0;
+      left: 0; top: 0;
       z-index: 9999;
       opacity: 0;
       transition:
         opacity .3s ease,
-        left .32s cubic-bezier(.22, .9, .3, 1.15),
-        top .32s cubic-bezier(.22, .9, .3, 1.15);
+        left .32s cubic-bezier(.22,.9,.3,1.15),
+        top .32s cubic-bezier(.22,.9,.3,1.15);
       will-change: left, top;
       touch-action: none;
       user-select: none;
@@ -94,14 +74,10 @@
       -webkit-tap-highlight-color: transparent;
       font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
     }
-
     .music-dock.ready { opacity: 1; }
-
     .music-dock.dragging { transition: none; cursor: grabbing; }
-
     .music-dock.no-anim { transition: none !important; }
 
-    /* ---------- 展开态：面板 ---------- */
     .music-player {
       display: flex;
       flex-direction: column;
@@ -120,75 +96,41 @@
       backdrop-filter: blur(18px) saturate(140%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
       cursor: grab;
-      transform-origin: center;
     }
-
     .music-player[hidden] { display: none; }
 
-    .music-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .music-row { display: flex; align-items: center; gap: 8px; }
 
-    /* 封面 / 唱片 */
     .music-cover {
       flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
       color: #fff;
       background: linear-gradient(135deg, #6f7dff, #b96bff 55%, #ff8fb1);
       border-radius: 50%;
-      box-shadow:
-        0 0 0 1px rgba(255,255,255,.2),
-        0 3px 10px rgba(0,0,0,.35);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 3px 10px rgba(0,0,0,.35);
       animation: cover-spin 9s linear infinite;
       animation-play-state: paused;
     }
-
     .music-cover svg { width: 15px; height: 15px; fill: currentColor; }
-
     .music-dock.is-playing .music-cover { animation-play-state: running; }
-
     @keyframes cover-spin { to { transform: rotate(360deg); } }
 
-    /* 信息区 */
-    .music-info {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-    }
-
+    .music-info { flex: 1; min-width: 0; overflow: hidden; }
     .music-title {
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.35;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 12.5px; font-weight: 600; line-height: 1.35;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
     .music-status {
-      margin-top: 1px;
-      font-size: 10.5px;
-      line-height: 1.35;
+      margin-top: 1px; font-size: 10.5px; line-height: 1.35;
       color: rgba(198,207,240,.66);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    /* 控制按钮 */
     .music-btn {
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px;
       padding: 0;
       color: #dfe4ff;
       background: rgba(255,255,255,.08);
@@ -197,65 +139,39 @@
       cursor: pointer;
       transition: background .18s, transform .18s, box-shadow .18s, color .18s;
     }
-
     .music-btn svg { width: 15px; height: 15px; fill: currentColor; }
-
-    .music-btn:hover {
-      background: rgba(255,255,255,.18);
-      transform: translateY(-1px);
-    }
-
+    .music-btn:hover { background: rgba(255,255,255,.18); transform: translateY(-1px); }
     .music-btn:active { transform: scale(.94); }
+    .music-btn:focus-visible { outline: 2px solid rgba(150,165,255,.9); outline-offset: 2px; }
 
-    .music-btn:focus-visible {
-      outline: 2px solid rgba(150,165,255,.9);
-      outline-offset: 2px;
-    }
-
-    /* 主播放按钮 */
     .music-btn-primary {
-      width: 36px;
-      height: 36px;
+      width: 36px; height: 36px;
       color: #fff;
       background: linear-gradient(135deg, #6f7dff, #a26bff);
       border: none;
       box-shadow: 0 4px 14px rgba(111,125,255,.45);
     }
-
     .music-btn-primary svg { width: 17px; height: 17px; }
-
     .music-btn-primary:hover {
       background: linear-gradient(135deg, #818cff, #b27cff);
       box-shadow: 0 6px 20px rgba(111,125,255,.6);
     }
-
-    /* 播放 / 暂停图标切换 */
     .music-btn-primary .icon-pause { display: none; }
     .music-dock.is-playing .music-btn-primary .icon-play { display: none; }
     .music-dock.is-playing .music-btn-primary .icon-pause { display: block; }
 
-    /* 收起按钮 */
     .music-btn-collapse {
-      width: 24px;
-      height: 24px;
+      width: 24px; height: 24px;
       color: rgba(223,228,255,.55);
       background: transparent;
       border-color: transparent;
     }
-
     .music-btn-collapse svg { width: 13px; height: 13px; }
+    .music-btn-collapse:hover { color: #fff; background: rgba(255,255,255,.14); transform: none; }
 
-    .music-btn-collapse:hover {
-      color: #fff;
-      background: rgba(255,255,255,.14);
-      transform: none;
-    }
-
-    /* 进度条 */
     .music-progress {
       position: relative;
-      display: flex;
-      align-items: center;
+      display: flex; align-items: center;
       height: 14px;
       margin: 6px -2px -1px;
       padding: 0 2px;
@@ -264,149 +180,251 @@
       touch-action: none;
       outline: none;
     }
-
     .music-progress-track {
       position: relative;
-      width: 100%;
-      height: 3px;
+      width: 100%; height: 3px;
       border-radius: 3px;
       background: rgba(255,255,255,.15);
       overflow: hidden;
       transition: height .15s ease;
     }
-
     .music-progress-bar {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
+      position: absolute; left: 0; top: 0; bottom: 0;
       width: 0;
       border-radius: inherit;
       background: linear-gradient(90deg, #6f7dff, #c07bff);
       transition: width .12s linear;
     }
-
     .music-progress:hover .music-progress-track,
     .music-progress.seeking .music-progress-track,
-    .music-progress:focus-visible .music-progress-track {
-      height: 6px;
-    }
-
+    .music-progress:focus-visible .music-progress-track { height: 6px; }
     .music-progress.seeking .music-progress-bar { transition: none; }
+    .music-progress:focus-visible { outline: 2px solid rgba(150,165,255,.8); outline-offset: 2px; border-radius: 4px; }
 
-    .music-progress:focus-visible {
-      outline: 2px solid rgba(150,165,255,.8);
-      outline-offset: 2px;
-      border-radius: 4px;
-    }
-
-    /* ---------- 折叠态：悬浮球 ---------- */
     .music-fab {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      width: 48px; height: 48px;
       padding: 0;
       color: #fff;
       background: linear-gradient(150deg, rgba(60,66,102,.96), rgba(26,28,44,.97));
       border: 1px solid rgba(255,255,255,.16);
       border-radius: 50%;
-      box-shadow:
-        0 8px 24px rgba(0,0,0,.4),
-        inset 0 1px 0 rgba(255,255,255,.12);
+      box-shadow: 0 8px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.12);
       backdrop-filter: blur(16px) saturate(140%);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
       cursor: grab;
       transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
     }
-
     .music-fab[hidden] { display: none; }
-
-    .music-fab svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-      opacity: .92;
-    }
-
-    .music-fab:hover {
-      transform: scale(1.07);
-      box-shadow: 0 10px 28px rgba(0,0,0,.5);
-    }
-
+    .music-fab svg { width: 20px; height: 20px; fill: currentColor; opacity: .92; }
+    .music-fab:hover { transform: scale(1.07); box-shadow: 0 10px 28px rgba(0,0,0,.5); }
     .music-fab:active { transform: scale(.96); }
+    .music-fab:focus-visible { outline: 2px solid rgba(150,165,255,.9); outline-offset: 3px; }
 
-    .music-fab:focus-visible {
-      outline: 2px solid rgba(150,165,255,.9);
-      outline-offset: 3px;
-    }
-
-    /* 播放中的脉冲光环 */
     .music-fab::after {
       content: '';
-      position: absolute;
-      inset: -3px;
+      position: absolute; inset: -3px;
       border-radius: 50%;
       border: 2px solid rgba(140,150,255,.55);
       opacity: 0;
       pointer-events: none;
     }
-
-    .music-dock.is-playing .music-fab::after {
-      animation: fab-pulse 1.9s ease-out infinite;
-    }
-
+    .music-dock.is-playing .music-fab::after { animation: fab-pulse 1.9s ease-out infinite; }
     @keyframes fab-pulse {
-      0%   { transform: scale(.9);  opacity: .85; }
+      0% { transform: scale(.9); opacity: .85; }
       100% { transform: scale(1.45); opacity: 0; }
     }
 
-    /* ---------- 窄屏 ---------- */
     @media (max-width: 520px) {
-      .music-player {
-        width: calc(100vw - 24px);
-        padding: 9px 10px 5px;
-      }
-
+      .music-player { width: calc(100vw - 24px); padding: 9px 10px 5px; }
       .music-row { gap: 7px; }
-
       .music-btn { width: 28px; height: 28px; }
       .music-btn-primary { width: 34px; height: 34px; }
       .music-btn-collapse { width: 22px; height: 22px; }
-
       .music-cover { width: 30px; height: 30px; }
       .music-title { font-size: 12px; }
       .music-status { font-size: 10px; }
-
       .music-fab { width: 46px; height: 46px; }
     }
 
-    /* ---------- 尊重系统「减少动态效果」 ---------- */
     @media (prefers-reduced-motion: reduce) {
-      .music-dock,
-      .music-player,
-      .music-fab,
-      .music-fab::after,
-      .music-cover {
+      .music-dock, .music-player, .music-fab, .music-fab::after, .music-cover,
+      .glass-visit-glow, .glass-visit-shine {
         transition: none !important;
         animation: none !important;
       }
     }
 
-    /* ---------- 不蒜子访问量样式 ---------- */
-    .visit-stats {
-      margin-top: 10px;
-      font-size: 12px;
-      color: rgba(255,255,255,.55);
-      text-align: center;
-      line-height: 1.8;
+    /* =========================================================
+     * 液态玻璃访问量卡片
+     * ========================================================= */
+    .glass-visit-card {
+      position: relative;
+      width: min(360px, calc(100vw - 40px));
+      margin: 28px auto 0;
+      padding: 1px;
+      border-radius: 22px;
+      background: linear-gradient(135deg,
+        rgba(255,255,255,.35) 0%,
+        rgba(255,255,255,.08) 35%,
+        rgba(255,255,255,.06) 65%,
+        rgba(255,255,255,.25) 100%);
+      box-shadow:
+        0 10px 40px rgba(0,0,0,.28),
+        0 2px 8px rgba(0,0,0,.15),
+        inset 0 1px 0 rgba(255,255,255,.3);
+      isolation: isolate;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
     }
 
-    .visit-stats span {
-      color: rgba(255,255,255,.82);
-      font-weight: 600;
+    .glass-visit-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 21px;
+      background:
+        radial-gradient(120% 80% at 20% 0%, rgba(180,210,255,.18), transparent 60%),
+        radial-gradient(100% 80% at 100% 100%, rgba(220,180,255,.16), transparent 60%),
+        rgba(255,255,255,.04);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      z-index: 0;
+    }
+
+    .glass-visit-glow {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(120,180,255,.45), transparent 40%),
+        radial-gradient(circle at 75% 70%, rgba(200,140,255,.35), transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(255,160,200,.25), transparent 50%);
+      filter: blur(36px);
+      animation: glass-morph 14s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .85;
+      will-change: transform;
+    }
+
+    @keyframes glass-morph {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      33% { transform: rotate(120deg) scale(1.08); }
+      66% { transform: rotate(240deg) scale(.94); }
+    }
+
+    .glass-visit-shine {
+      position: absolute;
+      top: 0; left: -60%;
+      width: 60%; height: 100%;
+      background: linear-gradient(105deg,
+        transparent 30%,
+        rgba(255,255,255,.18) 45%,
+        rgba(255,255,255,.32) 50%,
+        rgba(255,255,255,.18) 55%,
+        transparent 70%);
+      transform: skewX(-18deg);
+      animation: glass-shine 7s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+      mix-blend-mode: overlay;
+    }
+
+    @keyframes glass-shine {
+      0%, 55%, 100% { left: -60%; }
+      25% { left: 120%; }
+    }
+
+    .glass-visit-content {
+      position: relative;
+      z-index: 1;
+      padding: 18px 22px 20px;
+      border-radius: 21px;
+      color: #fff;
+    }
+
+    .glass-visit-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.72);
+      text-transform: uppercase;
+    }
+
+    .glass-visit-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(140,180,255,.5), rgba(200,140,255,.4));
+      font-size: 11px;
+      color: #fff;
+      box-shadow:
+        0 0 12px rgba(140,180,255,.5),
+        inset 0 1px 0 rgba(255,255,255,.4);
+    }
+
+    .glass-visit-stats {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .glass-visit-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 0;
+    }
+
+    .glass-visit-label {
+      font-size: 11px;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .05em;
+    }
+
+    .glass-visit-value {
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .02em;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 0%, #cfe0ff 50%, #e6c8ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 12px rgba(140,180,255,.45));
+      transition: opacity .3s ease;
+    }
+    .glass-visit-value.is-loading { opacity: .35; }
+
+    .glass-visit-unit {
+      font-size: 10.5px;
+      color: rgba(255,255,255,.45);
+    }
+
+    .glass-visit-divider {
+      width: 1px;
+      margin: 4px 6px;
+      background: linear-gradient(180deg,
+        transparent,
+        rgba(255,255,255,.25),
+        transparent);
+      align-self: stretch;
+    }
+
+    @media (max-width: 520px) {
+      .glass-visit-card { width: calc(100vw - 32px); margin-top: 22px; }
+      .glass-visit-content { padding: 15px 16px 17px; }
+      .glass-visit-value { font-size: 23px; }
+      .glass-visit-header { font-size: 11.5px; }
     }
   </style>
 </head>
@@ -444,11 +462,7 @@
         <div class="hello">
           <h1 id="slogan">思考中...</h1>
           <h2>
-            <div class="circle">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
+            <div class="circle"><span></span><span></span><span></span></div>
             依依&个人网站
           </h2>
         </div>
@@ -459,110 +473,40 @@
     <div class="ch about">
       <div class="container">
         <h2 class="chtitle">Who is <span>mengyiyi</span>？</h2>
-
         <div class="clear">
           <div class="introduct">
-
             <img
               class="avatar"
               src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"
               alt="梦依依头像"
               referrerpolicy="no-referrer"
             >
-
             <p>
               坚硬的代替了那些柔软的，清晰的取代了那些模糊的。
               那些滑溜溜和黏糊糊的东西，带你来到了世界的角落。
             </p>
-
-            <p style="padding-bottom:1em;">
-              How lucky to meet you!
-            </p>
-
+            <p style="padding-bottom:1em;">How lucky to meet you!</p>
             <p>
               你好，这里是梦依依OvO <sup>B站up主</sup>，
               15岁，是高中生，喜欢洛天依，
               爱播是B站up:羊肠小璐，
               喜欢做些小python项目(虽然说也有大型的awa)。
             </p>
-
             <p>希望能与你在比特之海的繁星之下相见！</p>
-
             <div class="chatbox">
-              <div class="line loading">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
+              <div class="line loading"><span></span><span></span><span></span></div>
             </div>
           </div>
 
           <ul class="skill clear">
-
-            <li>
-              <p>minecraft</p>
-              <div class="progress">
-                <div style="width:100%;"></div>
-                <span>java</span>
-              </div>
-            </li>
-
-            <li>
-              <p>Java</p>
-              <div class="progress">
-                <div style="width:55%;"></div>
-                <span></span>
-              </div>
-            </li>
-
-            <li>
-              <p>洛天依</p>
-              <div class="progress">
-                <div style="width:100%;"></div>
-                <span></span>
-              </div>
-            </li>
-
-            <li>
-              <p>python</p>
-              <div class="progress">
-                <div style="width:70%;"></div>
-                <span></span>
-              </div>
-            </li>
-
-            <li>
-              <p>世界</p>
-              <div class="progress">
-                <div style="width:20%;"></div>
-                <span>观测世界程度的能力</span>
-              </div>
-            </li>
-
-            <li>
-              <p>搞事情</p>
-              <div class="progress">
-                <div style="width:82%;"></div>
-                <span>让事情发生程度的能力</span>
-              </div>
-            </li>
-
-            <li>
-              <p>魔法</p>
-              <div class="progress">
-                <div style="width:12%;"></div>
-                <span>和普通人相同程度的能力</span>
-              </div>
-            </li>
-
-            <li>
-              <p>MoePower</p>
-              <div class="progress">
-                <div style="width:89%;"></div>
-                <span>成为萌二程度的能力</span>
-              </div>
-            </li>
-
+            <li><p>minecraft</p><div class="progress"><div style="width:100%;"></div><span>java</span></div></li>
+            <li><p>Java</p><div class="progress"><div style="width:55%;"></div><span></span></div></li>
+            <li><p>洛天依</p><div class="progress"><div style="width:100%;"></div><span></span></div></li>
+            <li><p>python</p><div class="progress"><div style="width:70%;"></div><span></span></div></li>
+            <li><p>世界</p><div class="progress"><div style="width:20%;"></div><span>观测世界程度的能力</span></div></li>
+            <li><p>搞事情</p><div class="progress"><div style="width:82%;"></div><span>让事情发生程度的能力</span></div></li>
+            <li><p>魔法</p><div class="progress"><div style="width:12%;"></div><span>和普通人相同程度的能力</span></div></li>
+            <li><p>MoePower</p><div class="progress"><div style="width:89%;"></div><span>成为萌二程度的能力</span></div></li>
           </ul>
         </div>
       </div>
@@ -572,87 +516,13 @@
     <div class="gate ch">
       <div class="container links">
         <h2 class="chtitle">依依的<span>社交平台</span>awa</h2>
-
         <div class="clear">
-
-          <a href="https://qm.qq.com/q/YJ6kQhciWW" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"
-                     alt="QQ头像" referrerpolicy="no-referrer">
-              </div>
-              <div class="inner">
-                <h5>QQ</h5>
-                <p>梦依依&QQ</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://b23.tv/U2SSw4G" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"
-                     alt="Bilibili头像" referrerpolicy="no-referrer">
-              </div>
-              <div class="inner">
-                <h5>bilibili</h5>
-                <p>梦依依&B站</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://github.com/ctn-Qvo" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"
-                     alt="Github头像" referrerpolicy="no-referrer">
-              </div>
-              <div class="inner">
-                <h5>github</h5>
-                <p>梦依依&github</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://x.com/mengyiyi_OvO" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"
-                     alt="X头像" referrerpolicy="no-referrer">
-              </div>
-              <div class="inner">
-                <h5>X</h5>
-                <p>梦依依&推特</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://t.me/mengyiyi_OvO" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"
-                     alt="TG头像" referrerpolicy="no-referrer">
-              </div>
-              <div class="inner">
-                <h5>TG</h5>
-                <p>梦依依&TG</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://www.twitch.tv/mengyiyi_ovo" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"
-                     alt="Twitch头像" referrerpolicy="no-referrer">
-              </div>
-              <div class="inner">
-                <h5>Twitch</h5>
-                <p>梦依依&Twitch</p>
-              </div>
-            </div>
-          </a>
-
+          <a href="https://qm.qq.com/q/YJ6kQhciWW" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640" alt="QQ头像" referrerpolicy="no-referrer"></div><div class="inner"><h5>QQ</h5><p>梦依依&QQ</p></div></div></a>
+          <a href="https://b23.tv/U2SSw4G" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640" alt="Bilibili头像" referrerpolicy="no-referrer"></div><div class="inner"><h5>bilibili</h5><p>梦依依&B站</p></div></div></a>
+          <a href="https://github.com/ctn-Qvo" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640" alt="Github头像" referrerpolicy="no-referrer"></div><div class="inner"><h5>github</h5><p>梦依依&github</p></div></div></a>
+          <a href="https://x.com/mengyiyi_OvO" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640" alt="X头像" referrerpolicy="no-referrer"></div><div class="inner"><h5>X</h5><p>梦依依&推特</p></div></div></a>
+          <a href="https://t.me/mengyiyi_OvO" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640" alt="TG头像" referrerpolicy="no-referrer"></div><div class="inner"><h5>TG</h5><p>梦依依&TG</p></div></div></a>
+          <a href="https://www.twitch.tv/mengyiyi_ovo" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640" alt="Twitch头像" referrerpolicy="no-referrer"></div><div class="inner"><h5>Twitch</h5><p>梦依依&Twitch</p></div></div></a>
         </div>
       </div>
     </div>
@@ -661,126 +531,16 @@
     <div class="gate ch">
       <div class="container links">
         <h2 class="chtitle">依依的<span>朋友</span>们</h2>
-
         <div class="clear">
-
-          <a href="https://b23.tv/wUuAsyH" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img data-uid="384921614" alt="羊肠小璐-好运版"
-                     referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>羊肠小璐-好运版</h5>
-                <p>依依&爱播大人</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://b23.tv/WjO9GcM" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img data-uid="446635895" alt="月岛绫乃-MIKA"
-                     referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>月岛绫乃-MIKA</h5>
-                <p>湖北VUP</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://b23.tv/6oalicW" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img data-uid="1154954095" alt="最爱桑尼的安列斯德"
-                     referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>最爱桑尼的安列斯德</h5>
-                <p>地图画这一块</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://b23.tv/I6IlI5z" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img data-uid="3747560223149400" alt="一只笑笑爽"
-                     referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>一只笑笑爽</h5>
-                <p>初中同学</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://b23.tv/bxoSu0X" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img data-uid="3691011498838388" alt="爱玩游戏的锐"
-                     referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>爱玩游戏的锐</h5>
-                <p>初中同学</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://b23.tv/n43hmHK" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img data-uid="3707025739483271" alt="妲宝世一萌"
-                     referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>妲宝世一萌</h5>
-                <p>玩原神的魔人</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://b23.tv/PyrUD3Y" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img data-uid="3707021836683498" alt="枫木秋华"
-                     referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>枫木秋华</h5>
-                <p>高中同学</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://b23.tv/NQ8CQ2m" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img data-uid="398493502" alt="李辄鎏喵"
-                     referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>李辄鎏喵</h5>
-                <p>杂鱼~辄鎏</p>
-              </div>
-            </div>
-          </a>
-
-          <a href="https://b23.tv/fJB3ZtA" target="_blank" rel="noopener noreferrer">
-            <div class="item">
-              <div class="avatar">
-                <img data-uid="626937733" alt="拂笙清语-静心画画ing"
-                     referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>拂笙清语-静心画画ing</h5>
-                <p>清语姐姐-ciallo～(∠・ω&lt; )⌒☆</p>
-              </div>
-            </div>
-          </a>
-
+          <a href="https://b23.tv/wUuAsyH" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img data-uid="384921614" alt="羊肠小璐-好运版" referrerpolicy="no-referrer" loading="eager"></div><div class="inner"><h5>羊肠小璐-好运版</h5><p>依依&爱播大人</p></div></div></a>
+          <a href="https://b23.tv/WjO9GcM" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img data-uid="446635895" alt="月岛绫乃-MIKA" referrerpolicy="no-referrer" loading="eager"></div><div class="inner"><h5>月岛绫乃-MIKA</h5><p>湖北VUP</p></div></div></a>
+          <a href="https://b23.tv/6oalicW" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img data-uid="1154954095" alt="最爱桑尼的安列斯德" referrerpolicy="no-referrer" loading="eager"></div><div class="inner"><h5>最爱桑尼的安列斯德</h5><p>地图画这一块</p></div></div></a>
+          <a href="https://b23.tv/I6IlI5z" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img data-uid="3747560223149400" alt="一只笑笑爽" referrerpolicy="no-referrer" loading="eager"></div><div class="inner"><h5>一只笑笑爽</h5><p>初中同学</p></div></div></a>
+          <a href="https://b23.tv/bxoSu0X" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img data-uid="3691011498838388" alt="爱玩游戏的锐" referrerpolicy="no-referrer" loading="eager"></div><div class="inner"><h5>爱玩游戏的锐</h5><p>初中同学</p></div></div></a>
+          <a href="https://b23.tv/n43hmHK" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img data-uid="3707025739483271" alt="妲宝世一萌" referrerpolicy="no-referrer" loading="eager"></div><div class="inner"><h5>妲宝世一萌</h5><p>玩原神的魔人</p></div></div></a>
+          <a href="https://b23.tv/PyrUD3Y" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img data-uid="3707021836683498" alt="枫木秋华" referrerpolicy="no-referrer" loading="eager"></div><div class="inner"><h5>枫木秋华</h5><p>高中同学</p></div></div></a>
+          <a href="https://b23.tv/NQ8CQ2m" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img data-uid="398493502" alt="李辄鎏喵" referrerpolicy="no-referrer" loading="eager"></div><div class="inner"><h5>李辄鎏喵</h5><p>杂鱼~辄鎏</p></div></div></a>
+          <a href="https://b23.tv/fJB3ZtA" target="_blank" rel="noopener noreferrer"><div class="item"><div class="avatar"><img data-uid="626937733" alt="拂笙清语-静心画画ing" referrerpolicy="no-referrer" loading="eager"></div><div class="inner"><h5>拂笙清语-静心画画ing</h5><p>清语姐姐-ciallo～(∠・ω&lt; )⌒☆</p></div></div></a>
         </div>
       </div>
     </div>
@@ -791,75 +551,72 @@
         <h3>依依&个人网站</h3>
         <p>蘑菇森林的尽头，新世界的起点</p>
 
-        <div class="visit-stats">
-          本站总访问量 <span id="busuanzi_site_pv">加载中...</span> 次
-          &nbsp;·&nbsp;
-          本站总访客数 <span id="busuanzi_site_uv">加载中...</span> 人
+        <!-- 液态玻璃访问量卡片 -->
+        <div class="glass-visit-card" id="glass-visit-card">
+          <div class="glass-visit-glow" aria-hidden="true"></div>
+          <div class="glass-visit-shine" aria-hidden="true"></div>
+          <div class="glass-visit-content">
+            <div class="glass-visit-header">
+              <span class="glass-visit-icon" aria-hidden="true">◎</span>
+              <span>站点访问</span>
+            </div>
+            <div class="glass-visit-stats">
+              <div class="glass-visit-item">
+                <span class="glass-visit-label">总访问</span>
+                <span class="glass-visit-value is-loading" id="glass-visit-pv">—</span>
+                <span class="glass-visit-unit">次</span>
+              </div>
+              <div class="glass-visit-divider" aria-hidden="true"></div>
+              <div class="glass-visit-item">
+                <span class="glass-visit-label">总访客</span>
+                <span class="glass-visit-value is-loading" id="glass-visit-uv">—</span>
+                <span class="glass-visit-unit">人</span>
+              </div>
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
 
   </div>
 
-  <!-- ================= 音乐播放器（可拖动） ================= -->
+  <!-- 隐藏的 Vercount 数据源 -->
+  <div id="vercount-source" aria-hidden="true"
+       style="position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;">
+    <span id="busuanzi_site_pv"></span>
+    <span id="busuanzi_site_uv"></span>
+  </div>
+
+  <!-- ================= 音乐播放器 ================= -->
   <div id="music-dock" class="music-dock">
-
-    <!-- 展开态 -->
     <div id="music-player" class="music-player" role="region" aria-label="音乐播放器">
-
       <div class="music-row">
-
         <div class="music-cover" id="music-cover" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M19 4v10.4a3.6 3.6 0 1 1-2.2-3.32V7.9l-6.6 1.4v7.1a3.6 3.6 0 1 1-2.2-3.32V6.2L19 4z"/></svg>
         </div>
-
         <div class="music-info">
           <div class="music-title" id="music-title">等待歌单加载...</div>
           <div class="music-status" id="music-status" role="status" aria-live="polite">音乐播放器初始化中</div>
         </div>
-
-        <button id="music-toggle" class="music-btn music-btn-primary" type="button"
-                title="播放 / 暂停" aria-label="播放音乐">
-          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8 5.2v13.6L19 12z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 5h3.4v14H7zm6.6 0H17v14h-3.4z"/>
-          </svg>
+        <button id="music-toggle" class="music-btn music-btn-primary" type="button" title="播放 / 暂停" aria-label="播放音乐">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zm6.6 0H17v14h-3.4z"/></svg>
         </button>
-
         <button id="music-next" class="music-btn" type="button" title="下一首" aria-label="下一首">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 5.2v13.6L15.6 12zM16.8 5H19v14h-2.2z"/>
-          </svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.2v13.6L15.6 12zM16.8 5H19v14h-2.2z"/></svg>
         </button>
-
-        <button id="music-collapse" class="music-btn music-btn-collapse" type="button"
-                title="收起播放器" aria-label="收起播放器">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14.6 5.6 8.2 12l6.4 6.4-1.7 1.7L5.2 12l7.7-8.1z"/>
-          </svg>
+        <button id="music-collapse" class="music-btn music-btn-collapse" type="button" title="收起播放器" aria-label="收起播放器">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 5.6 8.2 12l6.4 6.4-1.7 1.7L5.2 12l7.7-8.1z"/></svg>
         </button>
-
       </div>
-
-      <div class="music-progress" id="music-progress" role="slider" tabindex="0"
-           aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div class="music-progress-track">
-          <div class="music-progress-bar" id="music-progress-bar"></div>
-        </div>
+      <div class="music-progress" id="music-progress" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="music-progress-track"><div class="music-progress-bar" id="music-progress-bar"></div></div>
       </div>
-
     </div>
-
-    <!-- 折叠态 -->
-    <button id="music-fab" class="music-fab" type="button"
-            title="展开音乐播放器" aria-label="展开音乐播放器" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M19 4v10.4a3.6 3.6 0 1 1-2.2-3.32V7.9l-6.6 1.4v7.1a3.6 3.6 0 1 1-2.2-3.32V6.2L19 4z"/>
-      </svg>
+    <button id="music-fab" class="music-fab" type="button" title="展开音乐播放器" aria-label="展开音乐播放器" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v10.4a3.6 3.6 0 1 1-2.2-3.32V7.9l-6.6 1.4v7.1a3.6 3.6 0 1 1-2.2-3.32V6.2L19 4z"/></svg>
     </button>
-
   </div>
 
   <audio id="bgm" preload="none"></audio>
@@ -867,8 +624,20 @@
   <script src="js/page.3a0791a3.js"></script>
   <script src="js/stats.js" charset="UTF-8"></script>
 
-  <!-- 不蒜子访问统计：无需注册、无需配置 -->
-  <script src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
+  <!-- Vercount：为液态玻璃卡片提供数据显示 -->
+  <script src="https://events.vercount.one/js" defer></script>
+
+  <!-- 51.LA：后台详细分析采集 -->
+  <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+  <script>
+    LA.init({
+      id: "3S5u4VwGE2INf4h0",
+      ck: "3S5u4VwGE2INf4h0",
+      autoTrack: true,
+      hashMode: true,
+      screenRecord: true
+    });
+  </script>
 
   <script>
   /* =========================================================
@@ -876,693 +645,268 @@
    * ========================================================= */
   (function () {
     'use strict';
-
     var mask = document.getElementById('devtools-mask');
     var toolOpen = false;
     var wasPlayingBeforeDevtools = false;
-
     document.addEventListener('keydown', function (e) {
       var key = (e.key || '').toLowerCase();
       var ctrl = e.ctrlKey || e.metaKey;
-
-      if (e.key === 'F12' || e.keyCode === 123) {
-        e.preventDefault();
-        e.stopPropagation();
-        return false;
-      }
-
-      if (
-        ctrl &&
-        e.shiftKey &&
-        ['i', 'j', 'c', 'k'].indexOf(key) !== -1
-      ) {
-        e.preventDefault();
-        e.stopPropagation();
-        return false;
-      }
-
-      if (ctrl && !e.shiftKey && ['u', 's'].indexOf(key) !== -1) {
-        e.preventDefault();
-        e.stopPropagation();
-        return false;
-      }
+      if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); e.stopPropagation(); return false; }
+      if (ctrl && e.shiftKey && ['i', 'j', 'c', 'k'].indexOf(key) !== -1) { e.preventDefault(); e.stopPropagation(); return false; }
+      if (ctrl && !e.shiftKey && ['u', 's'].indexOf(key) !== -1) { e.preventDefault(); e.stopPropagation(); return false; }
     }, true);
-
     setInterval(function () {
       var wDiff = window.outerWidth - window.innerWidth;
       var hDiff = window.outerHeight - window.innerHeight;
-
       var open = wDiff > 200 || hDiff > 200;
-
       if (open === toolOpen) return;
-
       toolOpen = open;
-
       var audio = document.getElementById('bgm');
-
       if (open) {
         mask.classList.add('show');
-
-        if (audio) {
-          wasPlayingBeforeDevtools = !audio.paused;
-
-          if (wasPlayingBeforeDevtools) {
-            audio.pause();
-          }
-        }
-
+        if (audio) { wasPlayingBeforeDevtools = !audio.paused; if (wasPlayingBeforeDevtools) audio.pause(); }
       } else {
         mask.classList.remove('show');
-
-        if (audio && wasPlayingBeforeDevtools) {
-          audio.play().catch(function () {
-            console.log('[音乐] 等待用户手动恢复播放');
-          });
-        }
-
+        if (audio && wasPlayingBeforeDevtools) { audio.play().catch(function () { console.log('[音乐] 等待用户手动恢复播放'); }); }
         wasPlayingBeforeDevtools = false;
       }
     }, 800);
   })();
-
 
   /* =========================================================
    * 2. 全站头像加载管理器
    * ========================================================= */
   (function () {
     'use strict';
-
     var WORKER = 'https://avatar-api.ctn32.us.kg/';
-    var UAPIS = 'https://uapis.cn/api/v1/social/bilibili/userinfo?uid=';
-
     var IMAGE_TIMEOUT = 8000;
-    var API_TIMEOUT = 6000;
     var MAX_RETRIES = 2;
-
-    var DEFAULT_AVATAR =
-      'data:image/svg+xml;charset=utf-8,' +
-      encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0" stop-color="#626c96"/>' +
-        '<stop offset="1" stop-color="#303650"/>' +
-        '</linearGradient></defs>' +
-        '<circle cx="50" cy="50" r="50" fill="url(#g)"/>' +
-        '<circle cx="50" cy="37" r="17" fill="#d5d9ed"/>' +
-        '<path d="M15 100a35 35 0 0 1 70 0" fill="#d5d9ed"/>' +
-        '</svg>'
-      );
+    var DEFAULT_AVATAR = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#626c96"/><stop offset="1" stop-color="#303650"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g)"/><circle cx="50" cy="37" r="17" fill="#d5d9ed"/><path d="M15 100a35 35 0 0 1 70 0" fill="#d5d9ed"/></svg>');
 
     var loadingMap = new WeakMap();
     var finishedMap = new WeakMap();
 
     function safeURL(url) {
       if (typeof url !== 'string') return null;
-
       url = url.trim();
-
       if (/^https?:\/\//i.test(url)) return url;
       if (/^data:image\//i.test(url)) return url;
       if (url.startsWith('//')) return 'https:' + url;
-
       return null;
     }
 
     function fetchJSON(url, timeout) {
-      var controller =
-        typeof AbortController !== 'undefined'
-          ? new AbortController()
-          : null;
-
-      var timer = controller
-        ? setTimeout(function () {
-            controller.abort();
-          }, timeout || API_TIMEOUT)
-        : null;
-
-      return fetch(url, {
-        method: 'GET',
-        headers: { Accept: 'application/json' },
-        cache: 'no-store',
-        signal: controller ? controller.signal : undefined
-      }).then(function (response) {
-        if (!response.ok) {
-          throw new Error('HTTP ' + response.status);
-        }
-
-        return response.json();
-      }).finally(function () {
-        if (timer) clearTimeout(timer);
-      });
-    }
-
-    function extractAvatar(json) {
-      if (!json || typeof json !== 'object') return null;
-
-      var candidates = [
-        json.face,
-        json.avatar,
-        json.avatar_url,
-        json.img,
-        json.data && json.data.face,
-        json.data && json.data.avatar,
-        json.data && json.data.avatar_url,
-        json.data && json.data.img,
-        json.data && json.data.user && json.data.user.face
-      ];
-
-      for (var i = 0; i < candidates.length; i++) {
-        var url = safeURL(candidates[i]);
-        if (url) return url;
-      }
-
-      return null;
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, timeout || 6000) : null;
+      return fetch(url, { method: 'GET', headers: { Accept: 'application/json' }, cache: 'no-store', signal: controller ? controller.signal : undefined })
+        .then(function (response) { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
+        .finally(function () { if (timer) clearTimeout(timer); });
     }
 
     function testImage(url) {
       return new Promise(function (resolve, reject) {
-        var img = new Image();
-        var done = false;
-
-        var timer = setTimeout(function () {
-          finish(new Error('图片加载超时'));
-        }, IMAGE_TIMEOUT);
-
+        var img = new Image(); var done = false;
+        var timer = setTimeout(function () { finish(new Error('图片加载超时')); }, IMAGE_TIMEOUT);
         function finish(error) {
-          if (done) return;
-
-          done = true;
-          clearTimeout(timer);
-
-          img.onload = null;
-          img.onerror = null;
-
-          if (error) {
-            img.src = '';
-            reject(error);
-          } else {
-            resolve(url);
-          }
+          if (done) return; done = true; clearTimeout(timer); img.onload = null; img.onerror = null;
+          if (error) { img.src = ''; reject(error); } else { resolve(url); }
         }
-
-        img.onload = function () {
-          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-            finish(null);
-          } else {
-            finish(new Error('图片尺寸无效'));
-          }
-        };
-
-        img.onerror = function () {
-          finish(new Error('图片请求失败'));
-        };
-
-        img.referrerPolicy = 'no-referrer';
-        img.src = url;
-
-        if (img.complete && img.naturalWidth > 0) {
-          finish(null);
-        }
+        img.onload = function () { if (img.naturalWidth > 0 && img.naturalHeight > 0) finish(null); else finish(new Error('图片尺寸无效')); };
+        img.onerror = function () { finish(new Error('图片请求失败')); };
+        img.referrerPolicy = 'no-referrer'; img.src = url;
+        if (img.complete && img.naturalWidth > 0) finish(null);
       });
     }
 
     function getCandidates(uid) {
       return [
         WORKER + '?uid=' + encodeURIComponent(uid) + '&avatar',
-        'https://unavatar.io/bilibili/' +
-          encodeURIComponent(uid) + '?fallback=false'
+        'https://unavatar.io/bilibili/' + encodeURIComponent(uid) + '?fallback=false'
       ];
     }
 
     async function resolveAvatar(uid) {
       var candidates = getCandidates(uid);
-
       for (var i = 0; i < candidates.length; i++) {
-        try {
-          return await testImage(candidates[i]);
-        } catch (error) {
-          console.warn('[头像] 来源失败:', candidates[i], error);
-        }
+        try { return await testImage(candidates[i]); } catch (error) { console.warn('[头像] 来源失败:', candidates[i], error); }
       }
-
-      try {
-        var json = await fetchJSON(
-          UAPIS + encodeURIComponent(uid),
-          API_TIMEOUT
-        );
-
-        var avatar = extractAvatar(json);
-
-        if (!avatar) {
-          throw new Error('UAPIS 未返回头像');
-        }
-
-        return await testImage(avatar);
-
-      } catch (error) {
-        console.warn('[头像] UAPIS 失败:', uid, error);
-      }
-
       throw new Error('所有头像来源均不可用');
     }
 
     function showAvatar(img, url) {
       return new Promise(function (resolve) {
         var done = false;
-
         function finish(success) {
-          if (done) return;
-
-          done = true;
-
-          img.onload = null;
-          img.onerror = null;
-
-          img.classList.add('loaded');
-          img.dataset.avatarReady = '1';
-
-          resolve(success);
+          if (done) return; done = true; img.onload = null; img.onerror = null;
+          img.classList.add('loaded'); img.dataset.avatarReady = '1'; resolve(success);
         }
-
-        img.onload = function () {
-          finish(img.naturalWidth > 0);
-        };
-
-        img.onerror = function () {
-          finish(false);
-        };
-
-        img.referrerPolicy = 'no-referrer';
-        img.src = url;
-
-        if (img.complete) {
-          finish(img.naturalWidth > 0);
-        }
+        img.onload = function () { finish(img.naturalWidth > 0); };
+        img.onerror = function () { finish(false); };
+        img.referrerPolicy = 'no-referrer'; img.src = url;
+        if (img.complete) finish(img.naturalWidth > 0);
       });
     }
 
     async function loadAvatar(img, uid) {
       if (!img || finishedMap.has(img)) return;
-
-      if (loadingMap.has(img)) {
-        return loadingMap.get(img);
-      }
-
+      if (loadingMap.has(img)) return loadingMap.get(img);
       var task = (async function () {
-
-        /* 无 UID：使用原本的图片地址 */
         if (!uid) {
-          var original = safeURL(
-            img.getAttribute('src')
-          );
-
+          var original = safeURL(img.getAttribute('src'));
           if (original) {
             var ok = await showAvatar(img, original);
-
-            if (ok) {
-              img.dataset.avatarSource = 'original';
-            } else {
-              await showAvatar(img, DEFAULT_AVATAR);
-              img.dataset.avatarSource = 'fallback';
-            }
-          } else {
-            await showAvatar(img, DEFAULT_AVATAR);
-            img.dataset.avatarSource = 'fallback';
-          }
-
-          finishedMap.set(img, true);
-          return;
+            if (ok) img.dataset.avatarSource = 'original';
+            else { await showAvatar(img, DEFAULT_AVATAR); img.dataset.avatarSource = 'fallback'; }
+          } else { await showAvatar(img, DEFAULT_AVATAR); img.dataset.avatarSource = 'fallback'; }
+          finishedMap.set(img, true); return;
         }
-
-        /* 有 UID：先显示默认图片 */
         await showAvatar(img, DEFAULT_AVATAR);
-
         for (var attempt = 0; attempt <= MAX_RETRIES; attempt++) {
           try {
             var url = await resolveAvatar(uid);
             var success = await showAvatar(img, url);
-
-            if (success) {
-              img.dataset.avatarSource = 'remote';
-              finishedMap.set(img, true);
-              return;
-            }
-
+            if (success) { img.dataset.avatarSource = 'remote'; finishedMap.set(img, true); return; }
             throw new Error('最终图片加载失败');
-
           } catch (error) {
-            console.warn(
-              '[头像] UID=' + uid +
-              ' 加载失败，次数=' + (attempt + 1),
-              error
-            );
-
-            if (attempt < MAX_RETRIES) {
-              await new Promise(function (resolve) {
-                setTimeout(resolve, 1000 * (attempt + 1));
-              });
-            }
+            console.warn('[头像] UID=' + uid + ' 加载失败，次数=' + (attempt + 1), error);
+            if (attempt < MAX_RETRIES) await new Promise(function (resolve) { setTimeout(resolve, 1000 * (attempt + 1)); });
           }
         }
-
         await showAvatar(img, DEFAULT_AVATAR);
-
-        img.dataset.avatarSource = 'fallback';
-        finishedMap.set(img, true);
-
+        img.dataset.avatarSource = 'fallback'; finishedMap.set(img, true);
       })();
-
       loadingMap.set(img, task);
-
-      try {
-        await task;
-      } finally {
-        loadingMap.delete(img);
-      }
+      try { await task; } finally { loadingMap.delete(img); }
     }
 
     function initialize() {
-      /* 个人头像、社交头像 */
-      var ordinaryImages = document.querySelectorAll(
-        '.introduct .avatar, .gate .item img:not([data-uid])'
-      );
-
-      Array.prototype.forEach.call(ordinaryImages, function (img) {
-        loadAvatar(img, null);
-      });
-
-      /* 朋友头像 */
-      var friendImages = document.querySelectorAll(
-        '.gate .item img[data-uid]'
-      );
-
+      var ordinaryImages = document.querySelectorAll('.introduct .avatar, .gate .item img:not([data-uid])');
+      Array.prototype.forEach.call(ordinaryImages, function (img) { loadAvatar(img, null); });
+      var friendImages = document.querySelectorAll('.gate .item img[data-uid]');
       Array.prototype.forEach.call(friendImages, function (img) {
         var uid = img.getAttribute('data-uid');
         var item = img.closest('.item');
-        var nameEl = item
-          ? item.querySelector('.inner h5')
-          : null;
-
+        var nameEl = item ? item.querySelector('.inner h5') : null;
         loadAvatar(img, uid);
         loadName(nameEl, uid);
       });
     }
 
-    /* 昵称加载 */
     function loadName(nameEl, uid) {
       if (!nameEl || !uid) return;
-
       var originalName = nameEl.textContent;
-
-      fetchJSON(
-        WORKER + '?uid=' + encodeURIComponent(uid) + '&name',
-        5000
-      ).then(function (json) {
-        if (json && json.name) {
-          nameEl.textContent = json.name;
-          return json.name;
-        }
-
-        throw new Error('Worker 未返回昵称');
-
-      }).catch(function () {
-        return fetchJSON(
-          UAPIS + encodeURIComponent(uid),
-          5000
-        ).then(function (json) {
-          return json && json.name
-            ? json.name
-            : null;
-        });
-
-      }).then(function (name) {
-        if (name) nameEl.textContent = name;
-      }).catch(function () {
-        /* 昵称接口不可用时保留 HTML 原始名称 */
-        nameEl.textContent = originalName;
-      });
+      fetchJSON(WORKER + '?uid=' + encodeURIComponent(uid) + '&name', 5000)
+        .then(function (json) {
+          if (json && json.name) { nameEl.textContent = json.name; return json.name; }
+          throw new Error('Worker 未返回昵称');
+        }).catch(function () { return null; })
+        .then(function (name) { if (name) nameEl.textContent = name; })
+        .catch(function () { nameEl.textContent = originalName; });
     }
 
-    /* 处理后续动态插入的头像 */
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initialize);
-    } else {
-      initialize();
-    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initialize); }
+    else { initialize(); }
 
-    /* 最终图片错误保护 */
     document.addEventListener('error', function (event) {
       var img = event.target;
-
       if (!img || img.tagName !== 'IMG') return;
       if (img.dataset.avatarReady === '1') return;
-
-      if (
-        img.closest('.avatar') ||
-        img.closest('.gate .item')
-      ) {
-        img.onerror = null;
-        img.onload = null;
-
-        img.src = DEFAULT_AVATAR;
-        img.classList.add('loaded');
-        img.dataset.avatarReady = '1';
-        img.dataset.avatarSource = 'fallback';
+      if (img.closest('.avatar') || img.closest('.gate .item')) {
+        img.onerror = null; img.onload = null;
+        img.src = DEFAULT_AVATAR; img.classList.add('loaded');
+        img.dataset.avatarReady = '1'; img.dataset.avatarSource = 'fallback';
       }
     }, true);
-
   })();
-
 
   /* =========================================================
    * 3. 播放器外壳：拖动 / 吸附 / 折叠 / 位置记忆
    * ========================================================= */
   (function () {
     'use strict';
-
     var dock = document.getElementById('music-dock');
     var panel = document.getElementById('music-player');
     var fab = document.getElementById('music-fab');
     var collapseBtn = document.getElementById('music-collapse');
-
     if (!dock || !panel || !fab) return;
 
     var STORE_KEY = 'mengyiyi_music_dock_v2';
     var MARGIN = 12;
     var DRAG_THRESHOLD = 5;
-
-    var state = {
-      side: 'left',      // 'left' | 'right'
-      centerY: 0,        // 垂直中心位置
-      collapsed: false
-    };
-
+    var state = { side: 'left', centerY: 0, collapsed: false };
     var dragInfo = null;
     var suppressClick = false;
 
-    /* ---------- 工具 ---------- */
-    function cssPx(name) {
-      var v = getComputedStyle(document.documentElement)
-        .getPropertyValue(name);
-      return parseFloat(v) || 0;
-    }
+    function cssPx(name) { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0; }
+    function insets() { return { top: cssPx('--sa-top'), right: cssPx('--sa-right'), bottom: cssPx('--sa-bottom'), left: cssPx('--sa-left') }; }
+    function clamp(v, min, max) { return v < min ? min : v > max ? max : v; }
+    function currentEl() { return state.collapsed ? fab : panel; }
+    function cancelAnimations(el) { if (el && typeof el.getAnimations === 'function') { el.getAnimations().forEach(function (a) { try { a.cancel(); } catch (e) { } }); } }
 
-    function insets() {
-      return {
-        top: cssPx('--sa-top'),
-        right: cssPx('--sa-right'),
-        bottom: cssPx('--sa-bottom'),
-        left: cssPx('--sa-left')
-      };
-    }
-
-    function clamp(v, min, max) {
-      return v < min ? min : v > max ? max : v;
-    }
-
-    function currentEl() {
-      return state.collapsed ? fab : panel;
-    }
-
-    function cancelAnimations(el) {
-      if (el && typeof el.getAnimations === 'function') {
-        el.getAnimations().forEach(function (a) {
-          try { a.cancel(); } catch (e) { /* ignore */ }
-        });
-      }
-    }
-
-    /* ---------- 定位 ---------- */
     function computePosition() {
-      var el = currentEl();
-      var w = el.offsetWidth;
-      var h = el.offsetHeight;
-
-      var vw = window.innerWidth;
-      var vh = window.innerHeight;
-      var ins = insets();
-
+      var el = currentEl(); var w = el.offsetWidth; var h = el.offsetHeight;
+      var vw = window.innerWidth; var vh = window.innerHeight; var ins = insets();
       var minLeft = MARGIN + ins.left;
       var maxLeft = Math.max(minLeft, vw - MARGIN - ins.right - w);
       var minTop = MARGIN + ins.top;
       var maxTop = Math.max(minTop, vh - MARGIN - ins.bottom - h);
-
       var left = state.side === 'left' ? minLeft : maxLeft;
       var top = clamp(state.centerY - h / 2, minTop, maxTop);
-
       return { left: left, top: top };
     }
 
     function applyPosition(animate) {
       var pos = computePosition();
-
       if (!animate) dock.classList.add('no-anim');
-
-      dock.style.left = pos.left + 'px';
-      dock.style.top = pos.top + 'px';
-
-      /* 同步垂直中心，避免多次 clamp 后漂移 */
+      dock.style.left = pos.left + 'px'; dock.style.top = pos.top + 'px';
       state.centerY = pos.top + currentEl().offsetHeight / 2;
-
-      if (!animate) {
-        /* 强制样式结算后再恢复过渡 */
-        void dock.offsetWidth;
-        dock.classList.remove('no-anim');
-      }
+      if (!animate) { void dock.offsetWidth; dock.classList.remove('no-anim'); }
     }
 
-    /* ---------- 记忆 ---------- */
     function save() {
-      try {
-        localStorage.setItem(STORE_KEY, JSON.stringify({
-          side: state.side,
-          centerY: state.centerY,
-          collapsed: state.collapsed
-        }));
-      } catch (e) { /* 隐私模式忽略 */ }
+      try { localStorage.setItem(STORE_KEY, JSON.stringify({ side: state.side, centerY: state.centerY, collapsed: state.collapsed })); } catch (e) { }
     }
 
     function restore() {
-      var raw = null;
-
-      try { raw = localStorage.getItem(STORE_KEY); } catch (e) { /* ignore */ }
-
-      var saved = null;
-
-      if (raw) {
-        try { saved = JSON.parse(raw); } catch (e) { saved = null; }
-      }
-
+      var raw = null; try { raw = localStorage.getItem(STORE_KEY); } catch (e) { }
+      var saved = null; if (raw) { try { saved = JSON.parse(raw); } catch (e) { saved = null; } }
       if (saved && typeof saved === 'object') {
-        if (saved.side === 'left' || saved.side === 'right') {
-          state.side = saved.side;
-        }
-        if (typeof saved.centerY === 'number' && isFinite(saved.centerY)) {
-          state.centerY = saved.centerY;
-        }
-        if (typeof saved.collapsed === 'boolean') {
-          state.collapsed = saved.collapsed;
-        }
+        if (saved.side === 'left' || saved.side === 'right') state.side = saved.side;
+        if (typeof saved.centerY === 'number' && isFinite(saved.centerY)) state.centerY = saved.centerY;
+        if (typeof saved.collapsed === 'boolean') state.collapsed = saved.collapsed;
         return;
       }
-
-      /* 首次访问：窄屏默认收起，默认贴在左下 */
-      var small = false;
-
-      try {
-        small = window.matchMedia('(max-width: 520px)').matches;
-      } catch (e) { /* ignore */ }
-
-      state.collapsed = small;
-      state.side = 'left';
-      state.centerY = window.innerHeight - 96;
+      var small = false; try { small = window.matchMedia('(max-width: 520px)').matches; } catch (e) { }
+      state.collapsed = small; state.side = 'left'; state.centerY = window.innerHeight - 96;
     }
 
-    /* ---------- 折叠 / 展开 ---------- */
     function applyCollapsedUI() {
-      panel.hidden = state.collapsed;
-      fab.hidden = !state.collapsed;
-
-      if (collapseBtn) {
-        var label = state.collapsed ? '展开播放器' : '收起播放器';
-        collapseBtn.setAttribute('aria-label', label);
-        collapseBtn.title = label;
-      }
-
+      panel.hidden = state.collapsed; fab.hidden = !state.collapsed;
+      if (collapseBtn) { var label = state.collapsed ? '展开播放器' : '收起播放器'; collapseBtn.setAttribute('aria-label', label); collapseBtn.title = label; }
       fab.title = '展开音乐播放器';
     }
 
     function popIn(el) {
       if (!el || typeof el.animate !== 'function') return;
-
-      try {
-        el.animate(
-          [
-            { opacity: 0, transform: 'scale(.86)' },
-            { opacity: 1, transform: 'scale(1)' }
-          ],
-          { duration: 220, easing: 'cubic-bezier(.2,.9,.3,1.2)' }
-        );
-      } catch (e) { /* ignore */ }
+      try { el.animate([{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 220, easing: 'cubic-bezier(.2,.9,.3,1.2)' }); } catch (e) { }
     }
 
     function setCollapsed(collapsed) {
       if (state.collapsed === collapsed) return;
-
-      state.collapsed = collapsed;
-      applyCollapsedUI();
-      save();
-      applyPosition(false);
-      popIn(currentEl());
+      state.collapsed = collapsed; applyCollapsedUI(); save(); applyPosition(false); popIn(currentEl());
     }
 
-    if (collapseBtn) {
-      collapseBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        setCollapsed(true);
-      });
-    }
+    if (collapseBtn) collapseBtn.addEventListener('click', function (e) { e.stopPropagation(); setCollapsed(true); });
+    fab.addEventListener('click', function () { if (suppressClick) return; setCollapsed(false); });
+    dock.addEventListener('click', function (e) { if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation(); } }, true);
 
-    fab.addEventListener('click', function () {
-      if (suppressClick) return;
-      setCollapsed(false);
-    });
-
-    /* 拖动后抑制紧随其后的 click */
-    dock.addEventListener('click', function (e) {
-      if (suppressClick) {
-        suppressClick = false;
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    }, true);
-
-    /* ---------- 拖动 ---------- */
     function onPointerDown(e) {
-      if (dragInfo) return;
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-
+      if (dragInfo) return; if (e.pointerType === 'mouse' && e.button !== 0) return;
       var t = e.target;
-
-      /* 面板内的按钮 / 进度条不触发拖动 */
-      if (t && t.closest &&
-          (t.closest('.music-btn') || t.closest('.music-progress'))) {
-        return;
-      }
-
+      if (t && t.closest && (t.closest('.music-btn') || t.closest('.music-progress'))) return;
       cancelAnimations(currentEl());
-
       var rect = dock.getBoundingClientRect();
-
-      dragInfo = {
-        pointerId: e.pointerId,
-        startX: e.clientX,
-        startY: e.clientY,
-        originLeft: rect.left,
-        originTop: rect.top,
-        moved: false
-      };
-
+      dragInfo = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originLeft: rect.left, originTop: rect.top, moved: false };
       window.addEventListener('pointermove', onPointerMove, { passive: false });
       window.addEventListener('pointerup', onPointerUp);
       window.addEventListener('pointercancel', onPointerUp);
@@ -1570,135 +914,59 @@
 
     function onPointerMove(e) {
       if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
-
-      var dx = e.clientX - dragInfo.startX;
-      var dy = e.clientY - dragInfo.startY;
-
-      if (!dragInfo.moved) {
-        if (Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) {
-          return;
-        }
-        dragInfo.moved = true;
-        dock.classList.add('dragging');
-      }
-
+      var dx = e.clientX - dragInfo.startX; var dy = e.clientY - dragInfo.startY;
+      if (!dragInfo.moved) { if (Math.abs(dx) < DRAG_THRESHOLD && Math.abs(dy) < DRAG_THRESHOLD) return; dragInfo.moved = true; dock.classList.add('dragging'); }
       if (e.cancelable) e.preventDefault();
-
-      var el = currentEl();
-      var w = el.offsetWidth;
-      var h = el.offsetHeight;
-
-      var vw = window.innerWidth;
-      var vh = window.innerHeight;
-      var ins = insets();
-
-      var minLeft = MARGIN + ins.left;
-      var maxLeft = Math.max(minLeft, vw - MARGIN - ins.right - w);
-      var minTop = MARGIN + ins.top;
-      var maxTop = Math.max(minTop, vh - MARGIN - ins.bottom - h);
-
+      var el = currentEl(); var w = el.offsetWidth; var h = el.offsetHeight;
+      var vw = window.innerWidth; var vh = window.innerHeight; var ins = insets();
+      var minLeft = MARGIN + ins.left; var maxLeft = Math.max(minLeft, vw - MARGIN - ins.right - w);
+      var minTop = MARGIN + ins.top; var maxTop = Math.max(minTop, vh - MARGIN - ins.bottom - h);
       var left = clamp(dragInfo.originLeft + dx, minLeft, maxLeft);
       var top = clamp(dragInfo.originTop + dy, minTop, maxTop);
-
-      dock.style.left = left + 'px';
-      dock.style.top = top + 'px';
+      dock.style.left = left + 'px'; dock.style.top = top + 'px';
     }
 
     function snapToEdge() {
-      var el = currentEl();
-      var rect = dock.getBoundingClientRect();
-      var vw = window.innerWidth;
-
-      var centerX = rect.left + rect.width / 2;
-      var centerY = rect.top + el.offsetHeight / 2;
-
-      state.side = centerX < vw / 2 ? 'left' : 'right';
-      state.centerY = centerY;
-
-      applyPosition(true);
-      save();
+      var el = currentEl(); var rect = dock.getBoundingClientRect(); var vw = window.innerWidth;
+      var centerX = rect.left + rect.width / 2; var centerY = rect.top + el.offsetHeight / 2;
+      state.side = centerX < vw / 2 ? 'left' : 'right'; state.centerY = centerY;
+      applyPosition(true); save();
     }
 
     function endDrag(applySnap) {
-      if (!dragInfo) return;
-
-      var info = dragInfo;
-      dragInfo = null;
-
+      if (!dragInfo) return; var info = dragInfo; dragInfo = null;
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
-
-      dock.classList.remove('dragging');
-
-      if (!info.moved) return;
-
-      suppressClick = true;
-      setTimeout(function () { suppressClick = false; }, 0);
-
+      dock.classList.remove('dragging'); if (!info.moved) return;
+      suppressClick = true; setTimeout(function () { suppressClick = false; }, 0);
       if (applySnap) snapToEdge();
     }
 
-    function onPointerUp(e) {
-      if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
-      endDrag(true);
-    }
-
+    function onPointerUp(e) { if (!dragInfo || e.pointerId !== dragInfo.pointerId) return; endDrag(true); }
     dock.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('blur', function () { if (dragInfo) endDrag(true); });
 
-    /* 拖动中窗口失焦：安全收尾 */
-    window.addEventListener('blur', function () {
-      if (dragInfo) endDrag(true);
-    });
-
-    /* ---------- 视口变化 ---------- */
     var resizeTimer = null;
-
     window.addEventListener('resize', function () {
       if (resizeTimer) clearTimeout(resizeTimer);
-
-      resizeTimer = setTimeout(function () {
-        if (dragInfo) return;
-        applyPosition(false);
-      }, 120);
+      resizeTimer = setTimeout(function () { if (dragInfo) return; applyPosition(false); }, 120);
     });
+    window.addEventListener('orientationchange', function () { setTimeout(function () { if (dragInfo) return; applyPosition(false); }, 220); });
 
-    window.addEventListener('orientationchange', function () {
-      setTimeout(function () {
-        if (dragInfo) return;
-        applyPosition(false);
-      }, 220);
-    });
-
-    /* ---------- 初始化 ---------- */
-    restore();
-    applyCollapsedUI();
-
-    requestAnimationFrame(function () {
-      applyPosition(false);
-      dock.classList.add('ready');
-    });
-
+    restore(); applyCollapsedUI();
+    requestAnimationFrame(function () { applyPosition(false); dock.classList.add('ready'); });
   })();
 
-
   /* =========================================================
-   * 4. 背景音乐播放器（音频逻辑 / 进度条）
+   * 4. 背景音乐播放器
    * ========================================================= */
   (function () {
     'use strict';
-
-    var METING_PLAYLIST =
-      'https://api.injahow.cn/meting/?server=netease&type=playlist&id=3778678';
-
+    var METING_PLAYLIST = 'https://api.injahow.cn/meting/?server=netease&type=playlist&id=3778678';
     var PAUL_API = 'https://api.paugram.com/netease/';
-
-    var PLAY_TIMEOUT = 30000;
-    var PLAYLIST_TIMEOUT = 12000;
-    var PAUL_TIMEOUT = 12000;
-
-    var MAX_FAILURES = 30;
-    var VOLUME = 0.35;
+    var PLAY_TIMEOUT = 30000; var PLAYLIST_TIMEOUT = 12000; var PAUL_TIMEOUT = 12000;
+    var MAX_FAILURES = 30; var VOLUME = 0.35;
 
     var audio = document.getElementById('bgm');
     var dockEl = document.getElementById('music-dock');
@@ -1706,791 +974,307 @@
     var nextButton = document.getElementById('music-next');
     var statusEl = document.getElementById('music-status');
     var titleEl = document.getElementById('music-title');
-
     var progressEl = document.getElementById('music-progress');
     var progressBar = document.getElementById('music-progress-bar');
-
     if (!audio) return;
 
-    var songs = [];
-    var pool = [];
+    var songs = []; var pool = [];
+    var currentSong = null; var currentToken = 0; var currentSource = '';
+    var failures = 0; var playlistLoaded = false; var loadingPlaylist = false;
+    var destroyed = false; var resolving = false; var fallbackUsed = false;
+    var waitingForGesture = false; var wasPlayingOnHide = false;
+    var seeking = false; var seekRatio = 0;
+    var watchdog = null; var playlistController = null;
+    audio.volume = VOLUME; audio.preload = 'none';
 
-    var currentSong = null;
-    var currentToken = 0;
-    var currentSource = '';
-
-    var failures = 0;
-    var playlistLoaded = false;
-    var loadingPlaylist = false;
-    var destroyed = false;
-    var resolving = false;
-    var fallbackUsed = false;
-    var waitingForGesture = false;
-    var wasPlayingOnHide = false;
-
-    var seeking = false;
-    var seekRatio = 0;
-
-    var watchdog = null;
-    var playlistController = null;
-
-    audio.volume = VOLUME;
-    audio.preload = 'none';
-
-    /* =======================================================
-     * 基础 UI
-     * ======================================================= */
     function setStatus(status, title) {
-      if (statusEl) {
-        statusEl.textContent = status;
-      }
-
-      if (titleEl && title !== undefined) {
-        titleEl.textContent = title || '暂无歌曲';
-      }
+      if (statusEl) statusEl.textContent = status;
+      if (titleEl && title !== undefined) titleEl.textContent = title || '暂无歌曲';
     }
 
     function updateButton() {
-      if (dockEl) {
-        dockEl.classList.toggle('is-playing', !audio.paused);
-      }
-
-      if (toggle) {
-        toggle.setAttribute(
-          'aria-label',
-          audio.paused ? '播放音乐' : '暂停音乐'
-        );
-      }
+      if (dockEl) dockEl.classList.toggle('is-playing', !audio.paused);
+      if (toggle) toggle.setAttribute('aria-label', audio.paused ? '播放音乐' : '暂停音乐');
     }
 
-    function clearWatchdog() {
-      if (watchdog) {
-        clearTimeout(watchdog);
-        watchdog = null;
-      }
-    }
-
-    function shuffle(array) {
-      for (var i = array.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-
-        var temp = array[i];
-        array[i] = array[j];
-        array[j] = temp;
-      }
-
-      return array;
-    }
-
-    function refillPool() {
-      if (!pool.length && songs.length) {
-        pool = shuffle(songs.slice());
-      }
-    }
-
-    function songName(song) {
-      return song && song.name
-        ? song.name
-        : '未知歌曲';
-    }
-
-    function songArtist(song) {
-      return song && song.artist
-        ? song.artist
-        : '未知歌手';
-    }
+    function clearWatchdog() { if (watchdog) { clearTimeout(watchdog); watchdog = null; } }
+    function shuffle(array) { for (var i = array.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var temp = array[i]; array[i] = array[j]; array[j] = temp; } return array; }
+    function refillPool() { if (!pool.length && songs.length) pool = shuffle(songs.slice()); }
+    function songName(song) { return song && song.name ? song.name : '未知歌曲'; }
+    function songArtist(song) { return song && song.artist ? song.artist : '未知歌手'; }
 
     function normalizeSong(song) {
-      if (!song || typeof song !== 'object') {
-        return null;
-      }
-
+      if (!song || typeof song !== 'object') return null;
       var url = song.url;
-
-      if (
-        typeof url !== 'string' ||
-        !/^https?:\/\//i.test(url)
-      ) {
-        return null;
-      }
-
-      return {
-        name: song.name || song.title || '未知歌曲',
-        artist: song.artist || song.author ||
-                song.singer || '未知歌手',
-        url: url
-      };
+      if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) return null;
+      return { name: song.name || song.title || '未知歌曲', artist: song.artist || song.author || song.singer || '未知歌手', url: url };
     }
 
-    /* =======================================================
-     * 进度条
-     * ======================================================= */
-    function resetProgress() {
-      if (progressBar) progressBar.style.width = '0%';
-      if (progressEl) progressEl.setAttribute('aria-valuenow', '0');
-    }
-
+    function resetProgress() { if (progressBar) progressBar.style.width = '0%'; if (progressEl) progressEl.setAttribute('aria-valuenow', '0'); }
     function renderProgress(ratio) {
       var pct = Math.max(0, Math.min(1, ratio)) * 100;
-
       if (progressBar) progressBar.style.width = pct + '%';
-      if (progressEl) {
-        progressEl.setAttribute('aria-valuenow', String(Math.round(pct)));
-      }
+      if (progressEl) progressEl.setAttribute('aria-valuenow', String(Math.round(pct)));
     }
 
-    audio.addEventListener('timeupdate', function () {
-      if (seeking) return;
-      if (!audio.duration || !isFinite(audio.duration)) return;
-
-      renderProgress(audio.currentTime / audio.duration);
-    });
-
-    audio.addEventListener('loadedmetadata', function () {
-      if (seeking) return;
-      if (!audio.duration || !isFinite(audio.duration)) return;
-
-      renderProgress(audio.currentTime / audio.duration);
-    });
+    audio.addEventListener('timeupdate', function () { if (seeking) return; if (!audio.duration || !isFinite(audio.duration)) return; renderProgress(audio.currentTime / audio.duration); });
+    audio.addEventListener('loadedmetadata', function () { if (seeking) return; if (!audio.duration || !isFinite(audio.duration)) return; renderProgress(audio.currentTime / audio.duration); });
 
     if (progressEl) {
-      var seekFromEvent = function (e) {
-        var rect = progressEl.getBoundingClientRect();
-
-        if (!rect.width) return;
-
-        seekRatio = Math.max(
-          0,
-          Math.min(1, (e.clientX - rect.left) / rect.width)
-        );
-
-        renderProgress(seekRatio);
-      };
-
-      progressEl.addEventListener('pointerdown', function (e) {
-        if (!audio.duration || !isFinite(audio.duration)) return;
-
-        seeking = true;
-        progressEl.classList.add('seeking');
-
-        try { progressEl.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-
-        seekFromEvent(e);
-        e.preventDefault();
-      });
-
-      progressEl.addEventListener('pointermove', function (e) {
-        if (!seeking) return;
-        seekFromEvent(e);
-      });
-
-      var finishSeek = function (e) {
-        if (!seeking) return;
-
-        seekFromEvent(e);
-        seeking = false;
-        progressEl.classList.remove('seeking');
-
-        try { progressEl.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-
-        if (audio.duration && isFinite(audio.duration)) {
-          audio.currentTime = seekRatio * audio.duration;
-        }
-      };
-
+      var seekFromEvent = function (e) { var rect = progressEl.getBoundingClientRect(); if (!rect.width) return; seekRatio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)); renderProgress(seekRatio); };
+      progressEl.addEventListener('pointerdown', function (e) { if (!audio.duration || !isFinite(audio.duration)) return; seeking = true; progressEl.classList.add('seeking'); try { progressEl.setPointerCapture(e.pointerId); } catch (err) { } seekFromEvent(e); e.preventDefault(); });
+      progressEl.addEventListener('pointermove', function (e) { if (!seeking) return; seekFromEvent(e); });
+      var finishSeek = function (e) { if (!seeking) return; seekFromEvent(e); seeking = false; progressEl.classList.remove('seeking'); try { progressEl.releasePointerCapture(e.pointerId); } catch (err) { } if (audio.duration && isFinite(audio.duration)) audio.currentTime = seekRatio * audio.duration; };
       progressEl.addEventListener('pointerup', finishSeek);
-      progressEl.addEventListener('pointercancel', function () {
-        seeking = false;
-        progressEl.classList.remove('seeking');
-      });
-
-      /* 键盘可访问 */
+      progressEl.addEventListener('pointercancel', function () { seeking = false; progressEl.classList.remove('seeking'); });
       progressEl.addEventListener('keydown', function (e) {
         if (!audio.duration || !isFinite(audio.duration)) return;
-
         var step = 5;
-
-        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
-          audio.currentTime = Math.min(audio.duration, audio.currentTime + step);
-          e.preventDefault();
-        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
-          audio.currentTime = Math.max(0, audio.currentTime - step);
-          e.preventDefault();
-        }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { audio.currentTime = Math.min(audio.duration, audio.currentTime + step); e.preventDefault(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { audio.currentTime = Math.max(0, audio.currentTime - step); e.preventDefault(); }
       });
     }
 
-    /* =======================================================
-     * 网络请求
-     * ======================================================= */
     function requestJSON(url, timeout) {
       return new Promise(function (resolve, reject) {
-        var controller =
-          typeof AbortController !== 'undefined'
-            ? new AbortController()
-            : null;
-
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
         var finished = false;
-
-        var timer = setTimeout(function () {
-          if (finished) return;
-
-          finished = true;
-
-          if (controller) {
-            controller.abort();
-          }
-
-          reject(new Error('请求超时'));
-        }, timeout);
-
-        fetch(url, {
-          method: 'GET',
-          headers: {
-            Accept: 'application/json'
-          },
-          cache: 'no-store',
-          signal: controller ? controller.signal : undefined
-        }).then(function (response) {
-          if (!response.ok) {
-            throw new Error('HTTP ' + response.status);
-          }
-
-          return response.json();
-
-        }).then(function (json) {
-          if (finished) return;
-
-          finished = true;
-          clearTimeout(timer);
-          resolve(json);
-
-        }).catch(function (error) {
-          if (finished) return;
-
-          finished = true;
-          clearTimeout(timer);
-          reject(error);
-        });
+        var timer = setTimeout(function () { if (finished) return; finished = true; if (controller) controller.abort(); reject(new Error('请求超时')); }, timeout);
+        fetch(url, { method: 'GET', headers: { Accept: 'application/json' }, cache: 'no-store', signal: controller ? controller.signal : undefined })
+          .then(function (response) { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
+          .then(function (json) { if (finished) return; finished = true; clearTimeout(timer); resolve(json); })
+          .catch(function (error) { if (finished) return; finished = true; clearTimeout(timer); reject(error); });
       });
     }
 
-    /* =======================================================
-     * 歌单
-     * ======================================================= */
     function fetchPlaylist() {
       if (loadingPlaylist || destroyed) return;
-
-      loadingPlaylist = true;
-
-      setStatus('正在获取歌单...', '请稍候');
-
+      loadingPlaylist = true; setStatus('正在获取歌单...', '请稍候');
       requestJSON(METING_PLAYLIST, PLAYLIST_TIMEOUT)
         .then(function (list) {
           if (destroyed) return;
-
-          if (!Array.isArray(list)) {
-            throw new Error('歌单格式异常');
-          }
-
-          songs = list
-            .map(normalizeSong)
-            .filter(Boolean);
-
-          if (!songs.length) {
-            throw new Error('歌单中没有有效歌曲');
-          }
-
-          playlistLoaded = true;
-          pool = shuffle(songs.slice());
-
-          console.log(
-            '[音乐] 歌单加载成功，共 ' + songs.length + ' 首'
-          );
-
-          setStatus(
-            '歌单加载成功 · ' + songs.length + ' 首',
-            '准备播放'
-          );
-
+          if (!Array.isArray(list)) throw new Error('歌单格式异常');
+          songs = list.map(normalizeSong).filter(Boolean);
+          if (!songs.length) throw new Error('歌单中没有有效歌曲');
+          playlistLoaded = true; pool = shuffle(songs.slice());
+          console.log('[音乐] 歌单加载成功，共 ' + songs.length + ' 首');
+          setStatus('歌单加载成功 · ' + songs.length + ' 首', '准备播放');
           nextSong();
-
         })
-        .catch(function (error) {
-          console.error('[音乐] 歌单获取失败:', error);
-
-          setStatus(
-            '歌单加载失败',
-            '点击播放按钮重新尝试'
-          );
-
-        })
-        .finally(function () {
-          loadingPlaylist = false;
-        });
+        .catch(function (error) { console.error('[音乐] 歌单获取失败:', error); setStatus('歌单加载失败', '点击播放按钮重新尝试'); })
+        .finally(function () { loadingPlaylist = false; });
     }
 
-    /* 保罗 API 备用解析 */
     function resolveByPaul(song) {
-      var title = songName(song);
-
-      var url = PAUL_API +
-        '?title=' + encodeURIComponent(title);
-
+      var title = songName(song); var url = PAUL_API + '?title=' + encodeURIComponent(title);
       return requestJSON(url, PAUL_TIMEOUT)
         .then(function (json) {
-          if (!json || typeof json !== 'object') {
-            return null;
-          }
-
-          var link =
-            json.link ||
-            json.url ||
-            (json.data && json.data.link) ||
-            (json.data && json.data.url);
-
-          if (
-            typeof link === 'string' &&
-            /^https?:\/\//i.test(link)
-          ) {
-            return link;
-          }
-
+          if (!json || typeof json !== 'object') return null;
+          var link = json.link || json.url || (json.data && json.data.link) || (json.data && json.data.url);
+          if (typeof link === 'string' && /^https?:\/\//i.test(link)) return link;
           return null;
-        })
-        .catch(function (error) {
-          console.warn('[音乐] 保罗解析失败:', error);
-          return null;
-        });
+        }).catch(function (error) { console.warn('[音乐] 保罗解析失败:', error); return null; });
     }
 
-    /* =======================================================
-     * 播放控制
-     * ======================================================= */
     function playAudio(token) {
-      if (
-        token !== currentToken ||
-        destroyed
-      ) {
-        return;
-      }
-
+      if (token !== currentToken || destroyed) return;
       var promise;
-
-      try {
-        promise = audio.play();
-      } catch (error) {
-        handlePlayError(error, token);
-        return;
-      }
-
+      try { promise = audio.play(); } catch (error) { handlePlayError(error, token); return; }
       if (promise && typeof promise.then === 'function') {
-        promise.then(function () {
-          if (token !== currentToken) return;
-
-          waitingForGesture = false;
-          updateButton();
-
-        }).catch(function (error) {
-          handlePlayError(error, token);
-        });
+        promise.then(function () { if (token !== currentToken) return; waitingForGesture = false; updateButton(); })
+          .catch(function (error) { handlePlayError(error, token); });
       }
     }
 
     function handlePlayError(error, token) {
       if (token !== currentToken) return;
-
-      if (error && error.name === 'NotAllowedError') {
-        waitingForGesture = true;
-
-        clearWatchdog();
-
-        setStatus(
-          '等待用户授权播放',
-          currentSong ? songName(currentSong) : ''
-        );
-
-        updateButton();
-        return;
-      }
-
-      if (error && error.name === 'AbortError') {
-        return;
-      }
-
-      console.warn('[音乐] 播放错误:', error);
-
-      failCurrent(token);
+      if (error && error.name === 'NotAllowedError') { waitingForGesture = true; clearWatchdog(); setStatus('等待用户授权播放', currentSong ? songName(currentSong) : ''); updateButton(); return; }
+      if (error && error.name === 'AbortError') return;
+      console.warn('[音乐] 播放错误:', error); failCurrent(token);
     }
 
     function startWatchdog(token) {
       clearWatchdog();
-
       watchdog = setTimeout(function () {
-        if (
-          token !== currentToken ||
-          destroyed
-        ) {
-          return;
-        }
-
-        if (audio.paused && waitingForGesture) {
-          return;
-        }
-
-        if (
-          audio.readyState < 2 ||
-          audio.error
-        ) {
-          console.warn('[音乐] 加载超时');
-
-          failCurrent(token);
-        }
+        if (token !== currentToken || destroyed) return;
+        if (audio.paused && waitingForGesture) return;
+        if (audio.readyState < 2 || audio.error) { console.warn('[音乐] 加载超时'); failCurrent(token); }
       }, PLAY_TIMEOUT);
     }
 
     function failCurrent(token) {
-      if (
-        token !== currentToken ||
-        resolving ||
-        destroyed
-      ) {
-        return;
-      }
-
+      if (token !== currentToken || resolving || destroyed) return;
       clearWatchdog();
-
-      /* Meting 主源失败，尝试保罗 */
-      if (
-        currentSource === 'meting' &&
-        !fallbackUsed
-      ) {
-        fallbackUsed = true;
-        resolving = true;
-
-        setStatus(
-          '主源不可用，正在切换备用源',
-          songName(currentSong)
-        );
-
+      if (currentSource === 'meting' && !fallbackUsed) {
+        fallbackUsed = true; resolving = true;
+        setStatus('主源不可用，正在切换备用源', songName(currentSong));
         resolveByPaul(currentSong).then(function (url) {
-          if (
-            token !== currentToken ||
-            destroyed
-          ) {
-            return;
-          }
-
-          resolving = false;
-
-          if (!url) {
-            skipCurrent(token);
-            return;
-          }
-
+          if (token !== currentToken || destroyed) return;
+          resolving = false; if (!url) { skipCurrent(token); return; }
           currentSource = 'paul';
-
-          console.log(
-            '[音乐] 备用源解析成功:',
-            songName(currentSong)
-          );
-
-          audio.pause();
-          audio.src = url;
-          audio.load();
-
-          waitingForGesture = false;
-
-          setStatus(
-            '备用源加载中',
-            songName(currentSong) + ' - ' +
-            songArtist(currentSong)
-          );
-
-          startWatchdog(token);
-          playAudio(token);
+          console.log('[音乐] 备用源解析成功:', songName(currentSong));
+          audio.pause(); audio.src = url; audio.load(); waitingForGesture = false;
+          setStatus('备用源加载中', songName(currentSong) + ' - ' + songArtist(currentSong));
+          startWatchdog(token); playAudio(token);
         });
-
         return;
       }
-
       skipCurrent(token);
     }
 
     function skipCurrent(token) {
-      if (
-        token !== currentToken ||
-        destroyed
-      ) {
-        return;
-      }
-
-      clearWatchdog();
-
-      currentToken++;
-
-      failures++;
-
-      resolving = false;
-      fallbackUsed = false;
-      waitingForGesture = false;
-
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-
-      resetProgress();
-
-      if (failures >= MAX_FAILURES) {
-        setStatus(
-          '连续播放失败次数过多',
-          '请点击播放按钮重新尝试'
-        );
-
-        updateButton();
-        return;
-      }
-
-      setTimeout(function () {
-        if (destroyed) return;
-
-        nextSong();
-      }, 500);
+      if (token !== currentToken || destroyed) return;
+      clearWatchdog(); currentToken++; failures++;
+      resolving = false; fallbackUsed = false; waitingForGesture = false;
+      audio.pause(); audio.removeAttribute('src'); audio.load(); resetProgress();
+      if (failures >= MAX_FAILURES) { setStatus('连续播放失败次数过多', '请点击播放按钮重新尝试'); updateButton(); return; }
+      setTimeout(function () { if (destroyed) return; nextSong(); }, 500);
     }
 
     function nextSong() {
       if (destroyed) return;
-
-      if (!playlistLoaded) {
-        fetchPlaylist();
-        return;
-      }
-
-      refillPool();
-
-      if (!pool.length) {
-        setStatus('歌单为空', '暂无可播放歌曲');
-        return;
-      }
-
-      currentSong = pool.shift();
-
-      currentToken++;
-
-      var token = currentToken;
-
-      resolving = false;
-      fallbackUsed = false;
-      waitingForGesture = false;
-
-      currentSource = 'meting';
-
-      clearWatchdog();
-      resetProgress();
-
-      audio.pause();
-
-      audio.src = currentSong.url;
-      audio.load();
-
-      setStatus(
-        '正在加载歌曲',
-        songName(currentSong) + ' - ' +
-        songArtist(currentSong)
-      );
-
-      startWatchdog(token);
-
-      playAudio(token);
+      if (!playlistLoaded) { fetchPlaylist(); return; }
+      refillPool(); if (!pool.length) { setStatus('歌单为空', '暂无可播放歌曲'); return; }
+      currentSong = pool.shift(); currentToken++; var token = currentToken;
+      resolving = false; fallbackUsed = false; waitingForGesture = false; currentSource = 'meting';
+      clearWatchdog(); resetProgress(); audio.pause();
+      audio.src = currentSong.url; audio.load();
+      setStatus('正在加载歌曲', songName(currentSong) + ' - ' + songArtist(currentSong));
+      startWatchdog(token); playAudio(token);
     }
 
     function resumeAudio() {
       if (destroyed) return;
-
-      if (!playlistLoaded) {
-        fetchPlaylist();
-        return;
-      }
-
-      if (!currentSong || !audio.src) {
-        nextSong();
-        return;
-      }
-
-      clearWatchdog();
-
-      waitingForGesture = false;
-
-      setStatus(
-        '正在恢复播放',
-        songName(currentSong)
-      );
-
-      startWatchdog(currentToken);
-
-      playAudio(currentToken);
+      if (!playlistLoaded) { fetchPlaylist(); return; }
+      if (!currentSong || !audio.src) { nextSong(); return; }
+      clearWatchdog(); waitingForGesture = false;
+      setStatus('正在恢复播放', songName(currentSong));
+      startWatchdog(currentToken); playAudio(currentToken);
     }
 
-    /* =======================================================
-     * 事件绑定
-     * ======================================================= */
-    if (toggle) {
-      toggle.addEventListener('click', function () {
-        if (audio.paused) {
-          resumeAudio();
-        } else {
-          audio.pause();
-        }
-      });
-    }
-
-    if (nextButton) {
-      nextButton.addEventListener('click', function () {
-        failures = 0;
-        nextSong();
-      });
-    }
+    if (toggle) toggle.addEventListener('click', function () { if (audio.paused) resumeAudio(); else audio.pause(); });
+    if (nextButton) nextButton.addEventListener('click', function () { failures = 0; nextSong(); });
 
     audio.addEventListener('playing', function () {
-      clearWatchdog();
-
-      failures = 0;
-      waitingForGesture = false;
-
-      setStatus(
-        '正在播放 · ' + currentSource,
-        currentSong
-          ? songName(currentSong) + ' - ' +
-            songArtist(currentSong)
-          : '未知歌曲'
-      );
-
+      clearWatchdog(); failures = 0; waitingForGesture = false;
+      setStatus('正在播放 · ' + currentSource, currentSong ? songName(currentSong) + ' - ' + songArtist(currentSong) : '未知歌曲');
       updateButton();
     });
+    audio.addEventListener('pause', function () { updateButton(); if (!audio.ended && !destroyed && currentSong && !waitingForGesture) setStatus('已暂停', songName(currentSong)); });
+    audio.addEventListener('ended', function () { if (destroyed) return; clearWatchdog(); nextSong(); });
+    audio.addEventListener('error', function () { if (destroyed || !currentSong) return; console.warn('[音乐] 音频资源加载失败'); failCurrent(currentToken); });
+    audio.addEventListener('waiting', function () { if (!currentSong || destroyed) return; setStatus('正在缓冲...', songName(currentSong)); });
+    audio.addEventListener('canplay', function () { if (!currentSong || destroyed || audio.paused) return; setStatus('即将播放', songName(currentSong)); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) updateButton(); });
 
-    audio.addEventListener('pause', function () {
-      updateButton();
-
-      if (
-        !audio.ended &&
-        !destroyed &&
-        currentSong &&
-        !waitingForGesture
-      ) {
-        setStatus(
-          '已暂停',
-          songName(currentSong)
-        );
-      }
-    });
-
-    audio.addEventListener('ended', function () {
-      if (destroyed) return;
-
-      clearWatchdog();
-
-      nextSong();
-    });
-
-    audio.addEventListener('error', function () {
-      if (
-        destroyed ||
-        !currentSong
-      ) {
-        return;
-      }
-
-      console.warn('[音乐] 音频资源加载失败');
-
-      failCurrent(currentToken);
-    });
-
-    audio.addEventListener('waiting', function () {
-      if (!currentSong || destroyed) return;
-
-      setStatus(
-        '正在缓冲...',
-        songName(currentSong)
-      );
-    });
-
-    audio.addEventListener('canplay', function () {
-      if (
-        !currentSong ||
-        destroyed ||
-        audio.paused
-      ) {
-        return;
-      }
-
-      setStatus(
-        '即将播放',
-        songName(currentSong)
-      );
-    });
-
-    /* 切回前台时刷新按钮状态 */
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) {
-        updateButton();
-      }
-    });
-
-    /* =======================================================
-     * 生命周期：兼容 bfcache
-     * ======================================================= */
     window.addEventListener('pagehide', function (e) {
       clearWatchdog();
-
-      if (e.persisted) {
-        wasPlayingOnHide = !audio.paused;
-
-        try {
-          audio.pause();
-        } catch (err) { /* ignore */ }
-
-        return;
-      }
-
-      destroyed = true;
-
-      if (playlistController) {
-        playlistController.abort();
-      }
+      if (e.persisted) { wasPlayingOnHide = !audio.paused; try { audio.pause(); } catch (err) { } return; }
+      destroyed = true; if (playlistController) playlistController.abort();
     });
-
     window.addEventListener('pageshow', function (e) {
       if (!e.persisted) return;
-
-      destroyed = false;
-
-      updateButton();
-
-      if (currentSong) {
-        setStatus(
-          audio.paused ? '已暂停' : '正在播放 · ' + currentSource,
-          songName(currentSong) + ' - ' +
-          songArtist(currentSong)
-        );
-      } else {
-        setStatus('等待播放', '点击播放按钮开始');
-      }
-
-      if (wasPlayingOnHide && currentSong) {
-        playAudio(currentToken);
-      }
-
+      destroyed = false; updateButton();
+      if (currentSong) setStatus(audio.paused ? '已暂停' : '正在播放 · ' + currentSource, songName(currentSong) + ' - ' + songArtist(currentSong));
+      else setStatus('等待播放', '点击播放按钮开始');
+      if (wasPlayingOnHide && currentSong) playAudio(currentToken);
       wasPlayingOnHide = false;
     });
 
-    updateButton();
-
-    /* 首次尝试获取歌单 */
-    fetchPlaylist();
-
+    updateButton(); fetchPlaylist();
   })();
 
-  </script>
+  /* =========================================================
+   * 5. 液态玻璃访问量：读取 Vercount 数据并渲染
+   * ========================================================= */
+  (function () {
+    'use strict';
 
+    var pvTarget = document.getElementById('glass-visit-pv');
+    var uvTarget = document.getElementById('glass-visit-uv');
+    if (!pvTarget || !uvTarget) return;
+
+    function formatNumber(raw) {
+      var num = parseInt(raw, 10);
+      if (isNaN(num) || num < 0) return null;
+      if (num >= 100000) return (num / 10000).toFixed(1) + 'w';
+      return num.toLocaleString('zh-CN');
+    }
+
+    function render(pv, uv) {
+      var fpv = formatNumber(pv);
+      var fuv = formatNumber(uv);
+
+      if (fpv !== null) {
+        pvTarget.textContent = fpv;
+        pvTarget.classList.remove('is-loading');
+      }
+      if (fuv !== null) {
+        uvTarget.textContent = fuv;
+        uvTarget.classList.remove('is-loading');
+      }
+    }
+
+    function readSource() {
+      var pvEl = document.getElementById('busuanzi_site_pv');
+      var uvEl = document.getElementById('busuanzi_site_uv');
+      if (!pvEl || !uvEl) return false;
+
+      var pv = (pvEl.textContent || '').trim();
+      var uv = (uvEl.textContent || '').trim();
+
+      if (pv && uv && /^\d+$/.test(pv) && /^\d+$/.test(uv)) {
+        render(pv, uv);
+        return true;
+      }
+      return false;
+    }
+
+    function startWatching() {
+      if (readSource()) return;
+
+      /* MutationObserver 监听数字变化 */
+      var pvEl = document.getElementById('busuanzi_site_pv');
+      var uvEl = document.getElementById('busuanzi_site_uv');
+
+      if (pvEl && uvEl) {
+        var observer = new MutationObserver(function () {
+          if (readSource()) observer.disconnect();
+        });
+        observer.observe(pvEl, { childList: true, characterData: true, subtree: true });
+        observer.observe(uvEl, { childList: true, characterData: true, subtree: true });
+
+        /* 轮询兜底 */
+        var attempts = 0;
+        var poll = setInterval(function () {
+          attempts++;
+          if (readSource() || attempts >= 24) {
+            clearInterval(poll);
+            observer.disconnect();
+            if (attempts >= 24) {
+              pvTarget.classList.remove('is-loading');
+              uvTarget.classList.remove('is-loading');
+            }
+          }
+        }, 500);
+
+        setTimeout(function () {
+          observer.disconnect();
+          clearInterval(poll);
+          if (!readSource()) {
+            pvTarget.classList.remove('is-loading');
+            uvTarget.classList.remove('is-loading');
+          }
+        }, 12000);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startWatching);
+    } else {
+      startWatching();
+    }
+  })();
+  </script>
 </body>
 </html>
