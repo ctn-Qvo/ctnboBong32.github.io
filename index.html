@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <meta http-equiv="X-UA-Compatible" content="IE=Edge">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
@@ -31,7 +32,6 @@
       right: 10px;
       top: 20px;
     }
-    /* 朋友头像：加载完成前透明，成功后淡入 */
     .gate .item img[data-uid] {
       opacity: 0;
       transition: opacity .3s ease;
@@ -41,7 +41,6 @@
     .gate .item img[data-uid].loaded {
       opacity: 1;
     }
-    /* 开发者工具打开遮罩 */
     #devtools-mask {
       display: none;
       position: fixed;
@@ -70,7 +69,6 @@
 <body data-phone-cc-input="1"
       oncontextmenu="alert('禁止查看源代码，您的行为已记录。'); return false;">
 
-  <!-- 开发者工具遮罩 -->
   <div id="devtools-mask">
     <h2>检测到开发者工具已打开</h2>
     <p>请关闭 F12 / 开发者工具后继续浏览</p>
@@ -94,7 +92,6 @@
 
   <div class="main">
 
-    <!-- Intro -->
     <div class="ch intro">
       <div class="container">
         <div class="hello">
@@ -111,7 +108,6 @@
       </div>
     </div>
 
-    <!-- About -->
     <div class="ch about">
       <div class="container">
         <h2 class="chtitle">Who is <span>mengyiyi</span>？</h2>
@@ -193,207 +189,112 @@
       </div>
     </div>
 
-    <!-- 社交平台 -->
     <div class="gate ch">
       <div class="container links">
         <h2 class="chtitle">依依的<span>社交平台</span>awa</h2>
         <div class="clear">
-
           <a href="https://qm.qq.com/q/YJ6kQhciWW" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640">
-              </div>
-              <div class="inner">
-                <h5>QQ</h5>
-                <p>梦依依&QQ</p>
-              </div>
+              <div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"></div>
+              <div class="inner"><h5>QQ</h5><p>梦依依&QQ</p></div>
             </div>
           </a>
-
           <a href="https://b23.tv/U2SSw4G" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640">
-              </div>
-              <div class="inner">
-                <h5>bilibili</h5>
-                <p>梦依依&B站</p>
-              </div>
+              <div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"></div>
+              <div class="inner"><h5>bilibili</h5><p>梦依依&B站</p></div>
             </div>
           </a>
-
           <a href="https://github.com/ctn-Qvo" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640">
-              </div>
-              <div class="inner">
-                <h5>github</h5>
-                <p>梦依依&github</p>
-              </div>
+              <div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"></div>
+              <div class="inner"><h5>github</h5><p>梦依依&github</p></div>
             </div>
           </a>
-
           <a href="https://x.com/mengyiyi_OvO" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640">
-              </div>
-              <div class="inner">
-                <h5>X</h5>
-                <p>梦依依&推特</p>
-              </div>
+              <div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"></div>
+              <div class="inner"><h5>X</h5><p>梦依依&推特</p></div>
             </div>
           </a>
-
           <a href="https://t.me/mengyiyi_OvO" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640">
-              </div>
-              <div class="inner">
-                <h5>TG</h5>
-                <p>梦依依&TG</p>
-              </div>
+              <div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"></div>
+              <div class="inner"><h5>TG</h5><p>梦依依&TG</p></div>
             </div>
           </a>
-
           <a href="https://www.twitch.tv/mengyiyi_ovo" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640">
-              </div>
-              <div class="inner">
-                <h5>Twitch</h5>
-                <p>梦依依&Twitch</p>
-              </div>
+              <div class="avatar"><img src="https://q1.qlogo.cn/g?b=qq&nk=3647844952&s=640"></div>
+              <div class="inner"><h5>Twitch</h5><p>梦依依&Twitch</p></div>
             </div>
           </a>
-
         </div>
       </div>
     </div>
 
-    <!-- 朋友们 -->
     <div class="gate ch">
       <div class="container links">
         <h2 class="chtitle">依依的<span>朋友</span>们</h2>
         <div class="clear">
-
           <a href="https://b23.tv/wUuAsyH" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img data-uid="384921614" alt="羊肠小璐-好运版" referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>羊肠小璐-好运版</h5>
-                <p>依依&爱播大人</p>
-              </div>
+              <div class="avatar"><img data-uid="384921614" alt="羊肠小璐-好运版" referrerpolicy="no-referrer" loading="eager"></div>
+              <div class="inner"><h5>羊肠小璐-好运版</h5><p>依依&爱播大人</p></div>
             </div>
           </a>
-
           <a href="https://b23.tv/WjO9GcM" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img data-uid="446635895" alt="月岛绫乃-MIKA" referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>月岛绫乃-MIKA</h5>
-                <p>湖北VUP</p>
-              </div>
+              <div class="avatar"><img data-uid="446635895" alt="月岛绫乃-MIKA" referrerpolicy="no-referrer" loading="eager"></div>
+              <div class="inner"><h5>月岛绫乃-MIKA</h5><p>湖北VUP</p></div>
             </div>
           </a>
-
           <a href="https://b23.tv/6oalicW" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img data-uid="1154954095" alt="最爱桑尼的安列斯德" referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>最爱桑尼的安列斯德</h5>
-                <p>地图画这一块</p>
-              </div>
+              <div class="avatar"><img data-uid="1154954095" alt="最爱桑尼的安列斯德" referrerpolicy="no-referrer" loading="eager"></div>
+              <div class="inner"><h5>最爱桑尼的安列斯德</h5><p>地图画这一块</p></div>
             </div>
           </a>
-
           <a href="https://b23.tv/I6IlI5z" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img data-uid="3747560223149400" alt="一只笑笑爽" referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>一只笑笑爽</h5>
-                <p>初中同学</p>
-              </div>
+              <div class="avatar"><img data-uid="3747560223149400" alt="一只笑笑爽" referrerpolicy="no-referrer" loading="eager"></div>
+              <div class="inner"><h5>一只笑笑爽</h5><p>初中同学</p></div>
             </div>
           </a>
-
           <a href="https://b23.tv/bxoSu0X" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img data-uid="3691011498838388" alt="爱玩游戏的锐" referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>爱玩游戏的锐</h5>
-                <p>初中同学</p>
-              </div>
+              <div class="avatar"><img data-uid="3691011498838388" alt="爱玩游戏的锐" referrerpolicy="no-referrer" loading="eager"></div>
+              <div class="inner"><h5>爱玩游戏的锐</h5><p>初中同学</p></div>
             </div>
           </a>
-
           <a href="https://b23.tv/n43hmHK" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img data-uid="3707025739483271" alt="妲宝世一萌" referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>妲宝世一萌</h5>
-                <p>玩原神的魔人</p>
-              </div>
+              <div class="avatar"><img data-uid="3707025739483271" alt="妲宝世一萌" referrerpolicy="no-referrer" loading="eager"></div>
+              <div class="inner"><h5>妲宝世一萌</h5><p>玩原神的魔人</p></div>
             </div>
           </a>
-
           <a href="https://b23.tv/PyrUD3Y" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img data-uid="3707021836683498" alt="枫木秋华" referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>枫木秋华</h5>
-                <p>高中同学</p>
-              </div>
+              <div class="avatar"><img data-uid="3707021836683498" alt="枫木秋华" referrerpolicy="no-referrer" loading="eager"></div>
+              <div class="inner"><h5>枫木秋华</h5><p>高中同学</p></div>
             </div>
           </a>
-
           <a href="https://b23.tv/NQ8CQ2m" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img data-uid="398493502" alt="李辄鎏喵" referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>李辄鎏喵</h5>
-                <p>杂鱼~辄鎏</p>
-              </div>
+              <div class="avatar"><img data-uid="398493502" alt="李辄鎏喵" referrerpolicy="no-referrer" loading="eager"></div>
+              <div class="inner"><h5>李辄鎏喵</h5><p>杂鱼~辄鎏</p></div>
             </div>
           </a>
-
           <a href="https://b23.tv/fJB3ZtA" target="_blank">
             <div class="item">
-              <div class="avatar">
-                <img data-uid="626937733" alt="拂笙清语-静心画画ing" referrerpolicy="no-referrer" loading="eager">
-              </div>
-              <div class="inner">
-                <h5>拂笙清语-静心画画ing</h5>
-                <p>清语姐姐-ciallo～(∠・ω&lt; )⌒☆</p>
-              </div>
+              <div class="avatar"><img data-uid="626937733" alt="拂笙清语-静心画画ing" referrerpolicy="no-referrer" loading="eager"></div>
+              <div class="inner"><h5>拂笙清语-静心画画ing</h5><p>清语姐姐-ciallo～(∠・ω&lt; )⌒☆</p></div>
             </div>
           </a>
-
         </div>
       </div>
     </div>
 
-    <!-- Footer -->
     <div class="footer ch">
       <div class="container">
         <h3>依依&个人网站</h3>
@@ -407,7 +308,6 @@
   <script src="js/page.3a0791a3.js"></script>
   <script type="text/javascript" src="js/stats.js" charset="UTF-8"></script>
 
-  <!-- 背景音乐播放器 -->
   <audio id="bgm" preload="auto"></audio>
 
   <script>
@@ -447,39 +347,24 @@
     }, 800);
   })();
 
-  /* ========== 背景音乐 ========== */
+  /* ========== 背景音乐：Meting（主） + 保罗 API（降级） ========== */
   (function () {
-    var PLAYLIST_API = 'https://api.injahow.cn/meting/?server=netease&type=playlist&id=3778678';
+    /* 主源：网易云热歌榜 */
+    var METING_PLAYLIST = 'https://api.injahow.cn/meting/?server=netease&type=playlist&id=3778678';
 
-    var audio       = document.getElementById('bgm');
-    var songList    = [];   // 整个歌单（已过滤出可播放直链）
-    var pool        = [];   // 待播放队列（洗牌后逐首取）
-    var loaded      = false;
-    var watchdog    = null;
-    var tries       = 0;
-    var MAX_TRIES   = 15;   // 连续失败上限，避免死循环
+    /* 降级源：保罗 API，按歌曲名搜索 */
+    var PAUL_API = 'https://api.paugram.com/netease/';
+
+    var audio    = document.getElementById('bgm');
+    var songs    = [];          // Meting 歌单（原始数据）
+    var pool     = [];          // 待播放队列
+    var loaded   = false;
+    var tries    = 0;
+    var MAX_TRIES = 40;
+    var watchdog = null;
 
     function clearWatchdog() {
       if (watchdog) { clearTimeout(watchdog); watchdog = null; }
-    }
-
-    /* 过滤掉没有直链的曲目（会员歌 / 下架歌 直接丢掉，不会白等） */
-    function normalize(list) {
-      if (!Array.isArray(list)) return [];
-      var out = [];
-      list.forEach(function (s) {
-        if (!s) return;
-        var url = s.url || s.src || '';
-        if (typeof url !== 'string') return;
-        url = url.trim();
-        if (!/^https?:\/\//i.test(url)) return;
-        out.push({
-          name:   s.name   || s.title  || '',
-          artist: s.artist || s.author || '',
-          url:    url
-        });
-      });
-      return out;
     }
 
     function shuffle(arr) {
@@ -491,59 +376,118 @@
     }
 
     function refill() {
-      if (!pool.length && songList.length) {
-        pool = shuffle(songList.slice());
-      }
+      if (!pool.length && songs.length) pool = shuffle(songs.slice());
     }
 
-    function next() {
+    /* 用保罗 API 按歌名重新解析（降级路径） */
+    function resolveByPaul(song, callback) {
+      var title = song.name || song.title || '';
+      if (!title) { callback(null); return; }
+
+      var url = PAUL_API + '?title=' + encodeURIComponent(title);
+
+      fetch(url, { headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('http ' + r.status);
+          return r.json();
+        })
+        .then(function (j) {
+          /* served === true 表示 VIP / 无版权，保罗也拿不到完整链接 */
+          if (j && j.link && j.served !== true) {
+            callback(j.link);
+          } else {
+            callback(null);
+          }
+        })
+        .catch(function () { callback(null); });
+    }
+
+    /* 核心播放：先试 Meting 直链，受限则走保罗降级 */
+    function playSong(song) {
       clearWatchdog();
-      if (!loaded) return;
 
-      if (tries++ > MAX_TRIES) {
-        console.warn('音乐源暂时不可用，已停止自动重试');
-        return;
-      }
+      if (!song || !song.url) { next(); return; }
 
-      refill();
-      if (!pool.length) return;
+      console.log('[主源] 尝试:', song.name, '-', song.artist);
 
-      var song = pool.shift();
       audio.src = song.url;
       audio.load();
 
-      /* 6 秒内没真正出声 → 这首放不了（会员/失效），立刻换下一首 */
-      watchdog = setTimeout(function () {
-        if (audio.paused || audio.readyState < 2) next();
+      var fallbackDone = false;
+      var metingTimer = setTimeout(function () {
+        if (fallbackDone) return;
+        /* 6 秒还没出声，Meting 大概率是试听片段 / 空音频，走保罗降级 */
+        if (audio.paused || audio.readyState < 2) {
+          fallbackDone = true;
+          clearWatchdog();
+          console.log('[主源受限] 降级到保罗 API:', song.name);
+          resolveByPaul(song, function (paullink) {
+            if (!paullink) {
+              console.warn('保罗也未解析到可播链接，跳过:', song.name);
+              next();
+              return;
+            }
+            console.log('[保罗成功]', song.name);
+            audio.src = paullink;
+            audio.load();
+            var p2 = audio.play();
+            if (p2 && p2.catch) p2.catch(function () { setTimeout(next, 1000); });
+          });
+        }
       }, 6000);
+
+      watchdog = metingTimer;
 
       var p = audio.play();
       if (p && typeof p.catch === 'function') {
         p.catch(function (err) {
           var n = err && err.name;
           if (n === 'NotAllowedError') {
-            clearWatchdog();        // 被自动播放策略拦了，等用户点击
-          } else if (n !== 'AbortError') {
-            next();                 // 资源本身放不了 → 换下一首
+            clearWatchdog();
+            console.log('等待用户交互后播放');
+          } else if (!fallbackDone && n !== 'AbortError') {
+            fallbackDone = true;
+            clearWatchdog();
+            resolveByPaul(song, function (paullink) {
+              if (!paullink) { next(); return; }
+              audio.src = paullink;
+              audio.load();
+              var p3 = audio.play();
+              if (p3 && p3.catch) p3.catch(function () { setTimeout(next, 1000); });
+            });
           }
         });
       }
     }
 
+    function next() {
+      clearWatchdog();
+      if (!loaded) return;
+      if (tries >= MAX_TRIES) {
+        console.warn('连续失败过多，暂停自动重试');
+        return;
+      }
+      tries++;
+
+      refill();
+      if (!pool.length) return;
+
+      var song = pool.shift();
+      playSong(song);
+    }
+
     audio.addEventListener('playing', function () {
       clearWatchdog();
-      tries = 0;                    // 播放成功，重置失败计数
+      tries = 0;
     });
+
+    audio.addEventListener('ended', function () { next(); });
 
     audio.addEventListener('error', function () {
       if (audio.src) next();
     });
 
-    audio.addEventListener('ended', function () {
-      next();
-    });
-
-    /* 用户首次交互后开始播放（符合浏览器自动播放策略） */
+    /* 用户交互后启动 */
     function kick() {
       if (!loaded || !audio.paused) return;
       if (!audio.src) { next(); return; }
@@ -554,23 +498,33 @@
     document.addEventListener('touchstart', kick);
     document.addEventListener('keydown', kick);
 
-    /* 拉取歌单：不加时间戳，走浏览器正常缓存 */
-    fetch(PLAYLIST_API, { headers: { 'Accept': 'application/json' } })
-      .then(function (res) { return res.json(); })
+    /* 拉取热歌榜歌单 */
+    fetch(METING_PLAYLIST, { headers: { 'Accept': 'application/json' } })
+      .then(function (res) {
+        if (!res.ok) throw new Error('http ' + res.status);
+        return res.json();
+      })
       .then(function (list) {
-        songList = normalize(list);
+        if (!Array.isArray(list)) {
+          console.warn('歌单格式异常');
+          return;
+        }
+        songs = list.filter(function (s) {
+          return s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url);
+        });
         loaded = true;
 
-        if (!songList.length) {
-          console.warn('歌单里没有可播放的曲目');
+        if (!songs.length) {
+          console.warn('热歌榜没有可播放曲目');
           return;
         }
 
-        pool = shuffle(songList.slice());
+        console.log('热歌榜载入成功，共', songs.length, '首');
+        pool = shuffle(songs.slice());
         next();
       })
       .catch(function (err) {
-        console.error('背景音乐加载失败：', err);
+        console.error('Meting 热歌榜加载失败：', err);
       });
   })();
 
@@ -587,7 +541,6 @@
       '<path d="M20 88a30 30 0 0 1 60 0z" fill="#9aa3c7"/></svg>'
     );
 
-    /* 探测一张图能不能加载出来，成功返回 url，失败/超时 reject */
     function probe(url, timeout) {
       return new Promise(function (resolve, reject) {
         var done = false;
@@ -618,11 +571,9 @@
       });
     }
 
-    /* 多源并行竞速：谁先成功用谁，不再干等慢的那个 */
     function firstOk(urls, timeout) {
       return new Promise(function (resolve, reject) {
         if (!urls.length) { reject(new Error('no urls')); return; }
-
         var left = urls.length;
         var settled = false;
 
@@ -646,12 +597,10 @@
       img.onload  = function () { img.classList.add('loaded'); };
       img.onerror = function () { img.classList.add('loaded'); };
       img.src = url;
-      /* 命中缓存时 onload 可能不触发，补一刀 */
       if (img.complete && img.naturalWidth) img.classList.add('loaded');
     }
 
     function startAvatar(img, uid) {
-      /* 直接请求，不再拼接时间戳；浏览器缓存可以正常命中 */
       firstOk([
         WORKER + '?uid=' + uid + '&avatar',
         'https://unavatar.io/bilibili/' + uid + '?fallback=false'
