@@ -9,8 +9,9 @@
   <meta http-equiv="Expires" content="0">
   <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <!-- 洛天依风格 SVG favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='tianyiBlue' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238AD8FF'/%3E%3Cstop offset='100%25' stop-color='%2366CCFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23tianyiBlue)'/%3E%3Cpath d='M64 28v28.5a12.5 12.5 0 1 1-6-10.8V38l-18 4v20.5a12.5 12.5 0 1 1-6-10.8V32l30-4z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <!-- 网站图标：仅保留 ICO（建议 256×256 多尺寸容器） -->
+  <link rel="shortcut icon" href="/favicon.ico?v=2">
+  <meta name="theme-color" content="#75CCFF">
 
   <title>依依&个人网站 - Mengyiyi</title>
   <meta name="description" content="mengyiyi的个人网站，期待与更多的人相遇！">
@@ -257,7 +258,7 @@
     }
 
     /* =========================================================
-     * 液态玻璃访问量卡片
+     * 液态玻璃访问量卡片（基础样式）
      * ========================================================= */
     .glass-visit-card {
       position: relative;
@@ -307,7 +308,6 @@
       opacity: .85;
       will-change: transform;
     }
-
     @keyframes glass-morph {
       0%, 100% { transform: rotate(0deg) scale(1); }
       33% { transform: rotate(120deg) scale(1.08); }
@@ -330,7 +330,6 @@
       z-index: 2;
       mix-blend-mode: overlay;
     }
-
     @keyframes glass-shine {
       0%, 55%, 100% { left: -60%; }
       25% { left: 120%; }
@@ -425,6 +424,94 @@
       .glass-visit-content { padding: 15px 16px 17px; }
       .glass-visit-value { font-size: 23px; }
       .glass-visit-header { font-size: 11.5px; }
+    }
+
+    /* =========================================================
+     * 液态玻璃访问量卡片 — Compact Edition 覆盖
+     * ========================================================= */
+    .glass-visit-card {
+      width: min(310px, calc(100vw - 40px));
+      margin: 20px auto 0;
+      border-radius: 18px;
+      box-shadow:
+        0 8px 28px rgba(0,0,0,.22),
+        0 2px 6px rgba(0,0,0,.12),
+        inset 0 1px 0 rgba(255,255,255,.28);
+    }
+    .glass-visit-card::before {
+      border-radius: 17px;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+    }
+    .glass-visit-glow {
+      filter: blur(26px);
+      opacity: .65;
+      animation-duration: 18s;
+    }
+    .glass-visit-shine {
+      opacity: .65;
+      animation-duration: 9s;
+    }
+    .glass-visit-content {
+      padding: 13px 16px 12px;
+      border-radius: 17px;
+    }
+    .glass-visit-header {
+      gap: 7px;
+      margin-bottom: 9px;
+      font-size: 11px;
+      letter-spacing: .06em;
+    }
+    .glass-visit-icon {
+      width: 19px;
+      height: 19px;
+      font-size: 10px;
+    }
+    .glass-visit-item {
+      gap: 3px;
+      padding: 2px 0;
+    }
+    .glass-visit-label { font-size: 10px; }
+    .glass-visit-value {
+      font-size: 23px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    .glass-visit-unit { font-size: 9px; }
+    .glass-visit-divider { margin: 3px 5px; }
+
+    .glass-visit-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: rgba(255,255,255,.48);
+      font-size: 9px;
+    }
+    .glass-status-dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #73e6b0;
+      box-shadow: 0 0 8px rgba(115,230,176,.65);
+    }
+    .glass-status-dot.error {
+      background: #ff8795;
+      box-shadow: 0 0 8px rgba(255,135,149,.5);
+    }
+
+    @media (max-width: 520px) {
+      .glass-visit-card {
+        width: min(290px, calc(100vw - 40px));
+        margin-top: 16px;
+        border-radius: 17px;
+      }
+      .glass-visit-content { padding: 12px 14px 11px; }
+      .glass-visit-value { font-size: 21px; }
     }
   </style>
 </head>
@@ -555,23 +642,32 @@
         <div class="glass-visit-card" id="glass-visit-card">
           <div class="glass-visit-glow" aria-hidden="true"></div>
           <div class="glass-visit-shine" aria-hidden="true"></div>
+
           <div class="glass-visit-content">
             <div class="glass-visit-header">
               <span class="glass-visit-icon" aria-hidden="true">◎</span>
-              <span>站点访问</span>
+              <span>站点访问统计</span>
             </div>
+
             <div class="glass-visit-stats">
               <div class="glass-visit-item">
-                <span class="glass-visit-label">总访问</span>
-                <span class="glass-visit-value is-loading" id="glass-visit-pv">—</span>
+                <span class="glass-visit-label">总访问量</span>
+                <span class="glass-visit-value is-loading" id="vercount_value_site_pv">--</span>
                 <span class="glass-visit-unit">次</span>
               </div>
+
               <div class="glass-visit-divider" aria-hidden="true"></div>
+
               <div class="glass-visit-item">
-                <span class="glass-visit-label">总访客</span>
-                <span class="glass-visit-value is-loading" id="glass-visit-uv">—</span>
+                <span class="glass-visit-label">总访客数</span>
+                <span class="glass-visit-value is-loading" id="vercount_value_site_uv">--</span>
                 <span class="glass-visit-unit">人</span>
               </div>
+            </div>
+
+            <div class="glass-visit-footer" id="glass-visit-status">
+              <span class="glass-status-dot"></span>
+              正在连接统计服务...
             </div>
           </div>
         </div>
@@ -579,13 +675,6 @@
       </div>
     </div>
 
-  </div>
-
-  <!-- 隐藏的 Vercount 数据源 -->
-  <div id="vercount-source" aria-hidden="true"
-       style="position:absolute;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;">
-    <span id="busuanzi_site_pv"></span>
-    <span id="busuanzi_site_uv"></span>
   </div>
 
   <!-- ================= 音乐播放器 ================= -->
@@ -624,8 +713,12 @@
   <script src="js/page.3a0791a3.js"></script>
   <script src="js/stats.js" charset="UTF-8"></script>
 
-  <!-- Vercount：为液态玻璃卡片提供数据显示 -->
-  <script src="https://events.vercount.one/js" defer></script>
+  <!-- Vercount：直接填充液态玻璃卡片数字 -->
+  <script
+    id="vercount-script"
+    src="https://events.vercount.one/js"
+    defer
+  ></script>
 
   <!-- 51.LA：后台详细分析采集 -->
   <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
@@ -1185,94 +1278,161 @@
   })();
 
   /* =========================================================
-   * 5. 液态玻璃访问量：读取 Vercount 数据并渲染
+   * 5. Vercount 访问量统计
+   * 直接绑定官方 ID，不再使用 Busuanzi 隐藏数据源
    * ========================================================= */
   (function () {
     'use strict';
 
-    var pvTarget = document.getElementById('glass-visit-pv');
-    var uvTarget = document.getElementById('glass-visit-uv');
-    if (!pvTarget || !uvTarget) return;
+    var pv = document.getElementById('vercount_value_site_pv');
+    var uv = document.getElementById('vercount_value_site_uv');
+    var status = document.getElementById('glass-visit-status');
+    var script = document.getElementById('vercount-script');
 
-    function formatNumber(raw) {
-      var num = parseInt(raw, 10);
-      if (isNaN(num) || num < 0) return null;
-      if (num >= 100000) return (num / 10000).toFixed(1) + 'w';
-      return num.toLocaleString('zh-CN');
+    if (!pv || !uv) return;
+
+    var finished = false;
+    var attempts = 0;
+    var maxAttempts = 40;
+    var timer = null;
+    var observer = null;
+
+    function formatNumber(value) {
+      var str = String(value == null ? '' : value).trim();
+
+      /* 已经是格式化文本（含单位），直接返回 */
+      if (/[万亿]/.test(str)) return str;
+
+      var num = Number(str.replace(/,/g, ''));
+
+      if (!Number.isFinite(num) || num < 0) return null;
+
+      if (num >= 100000000) {
+        return (num / 100000000).toFixed(2) + '亿';
+      }
+
+      if (num >= 10000) {
+        return (num / 10000).toFixed(1) + '万';
+      }
+
+      return Math.floor(num).toLocaleString('zh-CN');
     }
 
-    function render(pv, uv) {
-      var fpv = formatNumber(pv);
-      var fuv = formatNumber(uv);
+    function setStatus(message, error) {
+      if (!status) return;
 
-      if (fpv !== null) {
-        pvTarget.textContent = fpv;
-        pvTarget.classList.remove('is-loading');
-      }
-      if (fuv !== null) {
-        uvTarget.textContent = fuv;
-        uvTarget.classList.remove('is-loading');
-      }
+      status.innerHTML =
+        '<span class="glass-status-dot' +
+        (error ? ' error' : '') +
+        '"></span>' +
+        message;
     }
 
-    function readSource() {
-      var pvEl = document.getElementById('busuanzi_site_pv');
-      var uvEl = document.getElementById('busuanzi_site_uv');
-      if (!pvEl || !uvEl) return false;
+    function readStats() {
+      function readOne(el) {
+        var current = el.textContent.trim();
 
-      var pv = (pvEl.textContent || '').trim();
-      var uv = (uvEl.textContent || '').trim();
+        /* 如果当前文本是我们之前格式化的结果，用保存的原始数字 */
+        var raw = (
+          el.dataset.formattedValue === current &&
+          el.dataset.rawValue
+        ) ? el.dataset.rawValue : current;
 
-      if (pv && uv && /^\d+$/.test(pv) && /^\d+$/.test(uv)) {
-        render(pv, uv);
+        var formatted = formatNumber(raw);
+
+        if (formatted === null) return null;
+
+        el.dataset.rawValue = raw;
+        el.dataset.formattedValue = formatted;
+
+        if (current !== formatted) {
+          el.textContent = formatted;
+        }
+
+        el.classList.remove('is-loading');
+        return formatted;
+      }
+
+      var formattedPV = readOne(pv);
+      var formattedUV = readOne(uv);
+
+      if (formattedPV !== null && formattedUV !== null) {
+        finished = true;
+        setStatus('统计数据已同步');
+
+        if (timer) clearInterval(timer);
+        if (observer) observer.disconnect();
+
         return true;
       }
+
       return false;
     }
 
-    function startWatching() {
-      if (readSource()) return;
+    function fail() {
+      if (finished) return;
 
-      /* MutationObserver 监听数字变化 */
-      var pvEl = document.getElementById('busuanzi_site_pv');
-      var uvEl = document.getElementById('busuanzi_site_uv');
+      if (timer) clearInterval(timer);
+      if (observer) observer.disconnect();
 
-      if (pvEl && uvEl) {
-        var observer = new MutationObserver(function () {
-          if (readSource()) observer.disconnect();
+      pv.classList.remove('is-loading');
+      uv.classList.remove('is-loading');
+
+      if (pv.textContent.trim() === '--') {
+        pv.textContent = '暂不可用';
+      }
+
+      if (uv.textContent.trim() === '--') {
+        uv.textContent = '暂不可用';
+      }
+
+      setStatus('统计服务暂时无法连接', true);
+    }
+
+    function initialize() {
+      if (readStats()) return;
+
+      if (typeof MutationObserver !== 'undefined') {
+        observer = new MutationObserver(function () {
+          if (readStats()) return;
         });
-        observer.observe(pvEl, { childList: true, characterData: true, subtree: true });
-        observer.observe(uvEl, { childList: true, characterData: true, subtree: true });
 
-        /* 轮询兜底 */
-        var attempts = 0;
-        var poll = setInterval(function () {
-          attempts++;
-          if (readSource() || attempts >= 24) {
-            clearInterval(poll);
-            observer.disconnect();
-            if (attempts >= 24) {
-              pvTarget.classList.remove('is-loading');
-              uvTarget.classList.remove('is-loading');
-            }
-          }
-        }, 500);
+        observer.observe(pv, {
+          childList: true,
+          characterData: true,
+          subtree: true
+        });
 
-        setTimeout(function () {
-          observer.disconnect();
-          clearInterval(poll);
-          if (!readSource()) {
-            pvTarget.classList.remove('is-loading');
-            uvTarget.classList.remove('is-loading');
-          }
-        }, 12000);
+        observer.observe(uv, {
+          childList: true,
+          characterData: true,
+          subtree: true
+        });
+      }
+
+      timer = setInterval(function () {
+        attempts++;
+
+        if (readStats()) return;
+
+        if (attempts >= maxAttempts) {
+          fail();
+        }
+      }, 500);
+
+      if (script) {
+        script.addEventListener('error', function () {
+          fail();
+        }, { once: true });
       }
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startWatching);
+      document.addEventListener('DOMContentLoaded', initialize, {
+        once: true
+      });
     } else {
-      startWatching();
+      initialize();
     }
   })();
   </script>
